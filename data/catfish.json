@@ -1,0 +1,324 @@
+{
+  "atlasTitle": "观赏鲶鱼博物志",
+  "atlasSubtitle": "Siluriformes Naturalist Atlas · 首期专辑：达摩异型属（Scobinancistrus）",
+  "batch": {
+    "genus": "Scobinancistrus",
+    "genusZh": "达摩异型属（锉钩鲶属）",
+    "familyZh": "甲鲶科（Loricariidae）· 下口鲶亚科",
+    "count": 6
+  },
+  "species": [
+    {
+      "id": "l014",
+      "code": "L014",
+      "altCodes": ["LDA014"],
+      "codeSystem": "L-number",
+      "genus": "Scobinancistrus",
+      "genusZh": "达摩异型属",
+      "scientificName": "Scobinancistrus aureatus",
+      "authorYear": "Burgess, 1994",
+      "nameZh": "黄金达摩",
+      "aliasZh": ["阳光异型", "金边达摩"],
+      "nameEn": "Sunshine Pleco / Goldie Pleco",
+      "taxonomyStatus": "已正式命名有效种",
+      "origin": {
+        "country": "巴西",
+        "region": "帕拉州（Pará）",
+        "basin": "申古河与伊里里河（Rio Xingu & Rio Iriri）",
+        "basinTag": "申古河水系",
+        "riverIds": ["xingu", "iriri"],
+        "biotope": "水温偏高、高溶氧的清澈激流岩礁与花岗岩急滩"
+      },
+      "water": {
+        "tempMin": 26,
+        "tempMax": 30,
+        "phMin": 6.0,
+        "phMax": 7.2,
+        "gh": "2–12 °dGH",
+        "flow": "强水流 · 高溶氧"
+      },
+      "environment": {
+        "substrate": "细河沙或圆润细砂（避免尖锐底砂划伤腹面与口须）",
+        "hardscape": "大型堆叠岩石缝隙、宽敞陶制躲避洞与稳固沉木，预留充足游动空间"
+      },
+      "sizeCm": "28–35 cm",
+      "minTankCm": "150 cm+",
+      "diet": "偏肉食杂食（贝肉、虾肉、沉底肉食异型粮、少量蔬果）",
+      "beginnerLevel": "进阶 · 需大型强过滤缸",
+      "platePos": { "x": 0.49, "y": 0.36, "scale": 1.12 },
+      "image": "assets/fish/l014.png",
+      "summary": "达摩属最具代表性的明星物种。深橄榄褐色的骨板遍布明亮金黄圆斑，背鳍、脂鳍与深叉尾鳍镶嵌极为醒目的橘金色宽边。",
+      "careNotes": [
+        "原生于申古河高温急流段，对溶氧量与水流强度要求极高，强烈建议搭配大流量过滤与造浪/增氧泵。",
+        "并非传统吃藻工具鱼，而是典型偏肉食/食软体动物的异型，应主喂高蛋白沉底异型粮、冷冻红虫与贝虾肉。",
+        "成年体长可达 30 cm 以上且具明显领域意识，同种或同属混养需提供充足岩石洞穴与 150 cm 以上大缸。",
+        "成鱼色彩随生长更显沉稳，成年雄鱼胸鳍前缘会发育出显著而致密的棘刺（Odontodes）。"
+      ],
+      "sources": [
+        { "name": "PlanetCatfish (L014)", "url": "https://www.planetcatfish.com/common/species.php?species_id=151" },
+        { "name": "L-Welse.com (L 14)", "url": "https://www.l-welse.com/index.php?page=l1" },
+        { "name": "Südamerikafans.de", "url": "https://www.suedamerikafans.de/wels-datenbank/" },
+        { "name": "ScotCat", "url": "https://www.scotcat.com/loricariidae/scobinancistrus_aureatus.htm" }
+      ]
+    },
+    {
+      "id": "l048",
+      "code": "L048",
+      "altCodes": [],
+      "codeSystem": "L-number",
+      "genus": "Scobinancistrus",
+      "genusZh": "达摩异型属",
+      "scientificName": "Scobinancistrus cf. pariolispos",
+      "authorYear": "DATZ L-048",
+      "nameZh": "申古金点达摩",
+      "aliasZh": ["高帆金点达摩", "L48 达摩"],
+      "nameEn": "L048 Golden Cloud Pleco",
+      "taxonomyStatus": "待定地域型（亲近 S. pariolispos）",
+      "origin": {
+        "country": "巴西",
+        "region": "帕拉州（Pará · Altamira 周边）",
+        "basin": "中游申古河、伊里里河与库鲁阿河（Rio Xingu / Iriri / Curuá）",
+        "basinTag": "申古河水系",
+        "riverIds": ["xingu", "iriri"],
+        "biotope": "流速湍急、河底遍布裂隙乱石的清水急流带"
+      },
+      "water": {
+        "tempMin": 26,
+        "tempMax": 30,
+        "phMin": 5.5,
+        "phMax": 7.2,
+        "gh": "0–12 °dGH",
+        "flow": "强水流 · 高溶氧"
+      },
+      "environment": {
+        "substrate": "细河沙或中性圆粒细砂",
+        "hardscape": "坚固的扁平叠石裂缝、大口径陶瓷洞穴与耐啃大沉木，不推荐种植纤弱底栽水草"
+      },
+      "sizeCm": "25–35 cm",
+      "minTankCm": "150 cm+",
+      "diet": "偏肉食杂食（贝类、去壳虾、优质沉底高蛋白颗粒）",
+      "beginnerLevel": "进阶 · 大型缸强水流",
+      "platePos": { "x": 0.24, "y": 0.28, "scale": 1.00 },
+      "image": "assets/fish/l048.png",
+      "summary": "深墨黑底色上密布细密均匀的珍珠白至淡金圆点，拥有格外高耸飘逸的帆状背鳍，与常见黄金达摩形成强烈反差美感。",
+      "careNotes": [
+        "拥有达摩属特有的 3–4 枚勺状宽齿，天生适合刮食岩石缝隙中的小型无脊椎动物与贝壳肉，需提供高动物蛋白食谱。",
+        "水质清洁度与高溶氧比严格压低 pH 更关键，每周规律换水 25–30% 并保持强劲水面溶氧交换。",
+        "幼鱼期温和，成年后领地意识增强，造景时应借助沉木与岩石打断视线以减少驱赶。"
+      ],
+      "sources": [
+        { "name": "PlanetCatfish (L048)", "url": "https://www.planetcatfish.com/arn/numbers.php?mode=l" },
+        { "name": "Südamerikafans.de (L 48)", "url": "https://www.suedamerikafans.de/wels-datenbank/" },
+        { "name": "ScotCat (L048)", "url": "https://www.scotcat.com/" }
+      ]
+    },
+    {
+      "id": "l082",
+      "code": "L082",
+      "altCodes": [],
+      "codeSystem": "L-number",
+      "genus": "Scobinancistrus",
+      "genusZh": "达摩异型属",
+      "scientificName": "Scobinancistrus raonii",
+      "authorYear": "Chaves et al., 2023",
+      "nameZh": "蛋白石达摩",
+      "aliasZh": ["绿宝石达摩", "橙点达摩", "拉奥尼达摩"],
+      "nameEn": "Opal Spot Pleco / Polka-dot Pleco",
+      "taxonomyStatus": "2023 年正式命名新种",
+      "origin": {
+        "country": "巴西",
+        "region": "帕拉州（Altamira 至 Vitória do Xingu 河段）",
+        "basin": "申古河大拐弯（Volta Grande do Xingu）",
+        "basinTag": "申古河水系",
+        "riverIds": ["xingu"],
+        "biotope": "水流极快、水质清澈温暖的深层岩石裂隙急滩"
+      },
+      "water": {
+        "tempMin": 27,
+        "tempMax": 30,
+        "phMin": 6.0,
+        "phMax": 7.2,
+        "gh": "2–10 °dGH",
+        "flow": "强水流 · 高溶氧"
+      },
+      "environment": {
+        "substrate": "细河沙或浅色中性细砂",
+        "hardscape": "深邃狭长的板岩叠层与陶罐洞穴（本种极为胆小，缺乏遮蔽极易应激拒食）"
+      },
+      "sizeCm": "18–22 cm",
+      "minTankCm": "120 cm+",
+      "diet": "肉食/杂食（偏好冷冻红虫、丰年虾、贝肉及高蛋白沉底粮）",
+      "beginnerLevel": "中阶 · 达摩属中小体型",
+      "platePos": { "x": 0.76, "y": 0.30, "scale": 0.94 },
+      "image": "assets/fish/l082.png",
+      "summary": "2023 年以巴西原住民环保领袖拉奥尼命名的正式新种。体型在达摩属中最为紧凑，深黑体色点缀硕大温润的奶金/橙金色大圆斑，观赏价值极高。",
+      "careNotes": [
+        "属于达摩属中成年体长相对温和的品种（约 20 cm），120 cm 左右标准缸即可舒适饲养，更易进入家庭鱼缸。",
+        "原生地申古河大拐弯水温长年偏高，长期维持 27–30°C 且保持低硝酸盐与高溶氧是发色与健康的关键。",
+        "性格显著偏害羞夜行，关灯后投喂沉底肉食粮可确保其吃饱，避免与暴躁抢食的大型鱼混养。"
+      ],
+      "sources": [
+        { "name": "Neotropical Ichthyology (Chaves et al., 2023)", "url": "https://doi.org/10.1590/1982-0224-2023-0038" },
+        { "name": "PlanetCatfish (L082)", "url": "https://www.planetcatfish.com/arn/numbers.php?mode=l" },
+        { "name": "ScotCat (S. raonii)", "url": "https://www.scotcat.com/loricariidae/scobinancistrus_raonii.htm" },
+        { "name": "Südamerikafans.de (L 82)", "url": "https://www.suedamerikafans.de/wels-datenbank/" }
+      ]
+    },
+    {
+      "id": "l133",
+      "code": "L133",
+      "altCodes": ["模式种"],
+      "codeSystem": "L-number",
+      "genus": "Scobinancistrus",
+      "genusZh": "达摩异型属",
+      "scientificName": "Scobinancistrus pariolispos",
+      "authorYear": "Isbrücker & Nijssen, 1989",
+      "nameZh": "金云达摩",
+      "aliasZh": ["模式种达摩", "铜斑达摩"],
+      "nameEn": "Golden Cloud Pleco",
+      "taxonomyStatus": "达摩异型属模式种（Type Species）",
+      "origin": {
+        "country": "巴西",
+        "region": "帕拉州（Pará）",
+        "basin": "托坎廷斯河、塔帕若斯河支流库帕里河（Rio Tocantins & Rio Cupari）",
+        "basinTag": "托坎廷斯 · 塔帕若斯水系",
+        "riverIds": ["tocantins", "tapajos"],
+        "biotope": "急流岩石河床、宽阔清澈的巴西地盾河流"
+      },
+      "water": {
+        "tempMin": 25,
+        "tempMax": 29,
+        "phMin": 5.5,
+        "phMax": 7.0,
+        "gh": "0–12 °dGH",
+        "flow": "中强水流 · 高溶氧"
+      },
+      "environment": {
+        "substrate": "细河沙或圆润溪流砂",
+        "hardscape": "大型溪流卵石、裂隙岩堆与沉木洞穴，提供多处独立领地藏身点"
+      },
+      "sizeCm": "24–30 cm",
+      "minTankCm": "150 cm+",
+      "diet": "偏肉食杂食（甲壳类、螺肉、优质沉底蛋白颗粒与少量植物性辅食）",
+      "beginnerLevel": "进阶 · 经典模式种",
+      "platePos": { "x": 0.30, "y": 0.62, "scale": 1.02 },
+      "image": "assets/fish/l133.png",
+      "summary": "1989 年建立 Scobinancistrus 属所依据的模式种。温润古铜褐体色缀满金色斑点，宽大背鳍呈现迷人的金橘与深褐放射纹，成年雄鱼胸鳍棘刺极为发达。",
+      "careNotes": [
+        "相较申古河高温种，托坎廷斯与塔帕若斯水系的水温耐受略宽（25–29°C），但仍偏好弱酸性软水与充沛水流。",
+        "宽阔厚实的胸鳍与强壮尾柄适于抵御急流，造景石块务必稳固贴底摆放，防止被强壮成鱼掘沙拱塌。",
+        "高蛋白投喂配合强大生化过滤尤为重要，切忌长期仅投喂纯素藻片导致消瘦。"
+      ],
+      "sources": [
+        { "name": "PlanetCatfish (S. pariolispos)", "url": "https://www.planetcatfish.com/arn/numbers.php?mode=l" },
+        { "name": "Südamerikafans.de (L 133)", "url": "https://www.suedamerikafans.de/wels-datenbank/" },
+        { "name": "ScotCat (S. pariolispos)", "url": "https://www.scotcat.com/loricariidae/scobinancistrus_pariolispos.htm" },
+        { "name": "ACSI / Eschmeyer's Catalog", "url": "https://silurus.acnatsci.org/" }
+      ]
+    },
+    {
+      "id": "l253",
+      "code": "L253",
+      "altCodes": ["São Félix"],
+      "codeSystem": "L-number",
+      "genus": "Scobinancistrus",
+      "genusZh": "达摩异型属",
+      "scientificName": "Scobinancistrus sp. \"L253\"",
+      "authorYear": "DATZ L-253",
+      "nameZh": "皇室黄金达摩",
+      "aliasZh": ["千点达摩", "圣费利克斯黄金达摩"],
+      "nameEn": "Royal Sunshine / Thousand Spots Pleco",
+      "taxonomyStatus": "经典未正式描述 L 编号种",
+      "origin": {
+        "country": "巴西",
+        "region": "帕拉州圣费利克斯段（São Félix do Xingu）",
+        "basin": "申古河上游与伊里里河（Upper Rio Xingu & Rio Iriri）",
+        "basinTag": "申古河水系",
+        "riverIds": ["xingu", "iriri"],
+        "biotope": "急流岩石浅滩与高溶氧清水河段"
+      },
+      "water": {
+        "tempMin": 26,
+        "tempMax": 30,
+        "phMin": 5.5,
+        "phMax": 7.2,
+        "gh": "0–12 °dGH",
+        "flow": "强水流 · 高溶氧"
+      },
+      "environment": {
+        "substrate": "细河沙或中性微细溪流砂",
+        "hardscape": "大型岩石洞穴结构与厚重沉木，建议留出开阔底层通道以容纳成鱼游动"
+      },
+      "sizeCm": "30–35 cm",
+      "minTankCm": "150–180 cm",
+      "diet": "偏肉食杂食（贝肉、虾仁、高品质沉底异型肉食粮）",
+      "beginnerLevel": "进阶 · 梦幻级大型异型",
+      "platePos": { "x": 0.68, "y": 0.60, "scale": 1.00 },
+      "image": "assets/fish/l253.png",
+      "summary": "极具收藏价值的“千点”黄金达摩。通体覆盖如繁星般极细密的金黄斑点，各鳍边缘镶有精致的暖金丝边，成年后气场厚重庄严。",
+      "careNotes": [
+        "与 L014 最大的外观区别在于斑点更细密且密集延伸至头部与各鳍，鳍缘金边通常比 L014 更纤细精致。",
+        "对高温与极高溶氧的依赖与 L014 相当，夏季或高温期需密切关注溶氧与换水频率。",
+        "属于大型、排泄量较高的肉食性异型，过滤系统容量建议按标称水体 2 倍以上冗余配置。"
+      ],
+      "sources": [
+        { "name": "L-Welse.com (L 253)", "url": "https://www.l-welse.com/index.php?page=l1" },
+        { "name": "Südamerikafans.de (L 253)", "url": "https://www.suedamerikafans.de/wels-datenbank/" },
+        { "name": "ScotCat (L253)", "url": "https://www.scotcat.com/loricariidae/scobinancistrus_sp_l253.htm" },
+        { "name": "PlanetCatfish", "url": "https://www.planetcatfish.com/arn/numbers.php?mode=l" }
+      ]
+    },
+    {
+      "id": "l368",
+      "code": "L368",
+      "altCodes": [],
+      "codeSystem": "L-number",
+      "genus": "Scobinancistrus",
+      "genusZh": "达摩异型属",
+      "scientificName": "Scobinancistrus sp. \"L368\"",
+      "authorYear": "DATZ L-368",
+      "nameZh": "月亮达摩",
+      "aliasZh": ["雪球达摩", "塔帕若斯白点达摩"],
+      "nameEn": "Moon Pleco / Schneeball-Harnischwels",
+      "taxonomyStatus": "未正式描述 L 编号种",
+      "origin": {
+        "country": "巴西",
+        "region": "帕拉州（Jacareacanga 至 Pimental 河段）",
+        "basin": "塔帕若斯河（Rio Tapajós）",
+        "basinTag": "塔帕若斯河水系",
+        "riverIds": ["tapajos"],
+        "biotope": "清澈微酸、富氧流动的岩质河床与支流浅滩"
+      },
+      "water": {
+        "tempMin": 25,
+        "tempMax": 29,
+        "phMin": 5.5,
+        "phMax": 7.0,
+        "gh": "0–10 °dGH",
+        "flow": "中强水流 · 高溶氧"
+      },
+      "environment": {
+        "substrate": null,
+        "hardscape": "天然岩石叠缝与多处沉木遮蔽洞穴（对野生微底质偏好尚缺乏长期系统数据，此处仅保留确切造景建议）"
+      },
+      "sizeCm": "22–28 cm",
+      "minTankCm": "120–150 cm",
+      "diet": "偏肉食杂食（沉底动物蛋白饲料、冻干/冷冻红虫、虾贝肉）",
+      "beginnerLevel": "进阶 · 稀有塔帕若斯种",
+      "platePos": { "x": 0.49, "y": 0.68, "scale": 0.94 },
+      "image": "assets/fish/l368.png",
+      "summary": "来自塔帕若斯河的稀有达摩成员。深炭灰至墨黑的体表点缀硕大如满月般的纯白圆斑，德语区亲切称之为“雪球甲鲶（Schneeball-Harnischwels）”。",
+      "careNotes": [
+        "塔帕若斯河水质清澈、偏弱酸性且硬度极低，保持稳定弱酸软水（pH 6.0–6.8）能令其黑白对比格外通透。",
+        "相较申古河系大型达摩，L368 体型略收敛（约 22–28 cm），但仍需充沛水流与干净底水。",
+        "进口与人工繁殖数量稀少，新鱼入缸时务必缓慢过温过水，并提前备好隐蔽岩缝帮助定水。"
+      ],
+      "sources": [
+        { "name": "L-Welse.com (L 368)", "url": "https://www.l-welse.com/index.php?page=l1" },
+        { "name": "Südamerikafans.de (L 368)", "url": "https://www.suedamerikafans.de/wels-datenbank/" },
+        { "name": "ScotCat (L368)", "url": "https://www.scotcat.com/loricariidae/scobinancistrus_sp_l368.htm" },
+        { "name": "PlanetCatfish", "url": "https://www.planetcatfish.com/arn/numbers.php?mode=l" }
+      ]
+    }
+  ]
+}

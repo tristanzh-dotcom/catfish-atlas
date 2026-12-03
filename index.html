@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#eee5ce">
+  <title>观赏鲶鱼博物志 · Catfish Naturalist Atlas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Masthead (inspired by bird.mykkai.com) -->
+    <header class="masthead">
+      <div class="masthead-left">
+        <div class="title-row">
+          <h1 id="atlasTitle">观赏鲶鱼博物志</h1>
+          <span class="mobile-count-pill" id="mobileCountPill">6 种</span>
+        </div>
+        <p class="subtitle" id="atlasSubtitle">Siluriformes Naturalist Atlas · 首期专辑：达摩异型属（<i>Scobinancistrus</i>）</p>
+      </div>
+      <div class="masthead-right">
+        <div class="plate-meta">
+          <span class="plate-roman" id="plateRoman">PLATE VI</span>
+          <span class="plate-count" id="plateCount">6 / 6 种</span>
+        </div>
+        <div class="view-switcher" role="tablist" aria-label="视图模式">
+          <button type="button" class="switch-btn active" data-view="plate" role="tab" aria-selected="true">复古画布</button>
+          <button type="button" class="switch-btn" data-view="cards" role="tab" aria-selected="false">博物卡片</button>
+          <button type="button" class="switch-btn" data-view="starmap" role="tab" aria-selected="false">✦ 水质星图</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Two-Tier Lightweight Filter Bar -->
+    <nav class="filter-bar" aria-label="品种筛选">
+      <div class="filter-row filter-row-top">
+        <div class="basin-tabs" id="basinTabs" role="tablist" aria-label="原产水系">
+          <button type="button" class="basin-tab active" data-basin="all">全部水系 <span class="tab-n" data-count="all">6</span></button>
+          <button type="button" class="basin-tab" data-basin="xingu">申古河 · Xingu <span class="tab-n" data-count="xingu">4</span></button>
+          <button type="button" class="basin-tab" data-basin="tapajos">塔帕若斯 · Tapajós <span class="tab-n" data-count="tapajos">2</span></button>
+          <button type="button" class="basin-tab" data-basin="tocantins">托坎廷斯 · Tocantins <span class="tab-n" data-count="tocantins">1</span></button>
+        </div>
+
+        <div class="filter-actions">
+          <label class="search-wrap" for="searchInput">
+            <input type="search" id="searchInput" placeholder="搜编号 L014 / 中文名 / 学名 / 流域…" autocomplete="off">
+          </label>
+          <button type="button" id="motionToggle" class="pill-btn active" aria-pressed="true" title="开关鱼体微动态">
+            <span class="dot"></span> 活体微动
+          </button>
+        </div>
+      </div>
+
+      <div class="filter-row filter-row-bottom">
+        <div class="trait-pills" id="traitPills" aria-label="水质与特征筛选">
+          <span class="row-label">水质与特征</span>
+          <button type="button" class="trait-pill active" data-trait="all">全部品种</button>
+          <button type="button" class="trait-pill" data-trait="warm">高温急流 (27°C+)</button>
+          <button type="button" class="trait-pill" data-trait="soft-acid">弱酸偏软 (pH ≤ 7.0)</button>
+          <button type="button" class="trait-pill" data-trait="described">已正式命名有效种</button>
+          <button type="button" class="trait-pill" data-trait="compact">120cm 缸适用</button>
+        </div>
+        <div class="genus-badge" title="当前收录属群，后续支持按属扩展">
+          <span class="mono">GENUS</span> <i>Scobinancistrus</i> · 达摩异型属
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Stage -->
+    <main class="stage-wrap">
+      <!-- 1. Vintage Naturalist Plate Canvas (Default Desktop View) with 2D Amazon Blackwater Riverbed -->
+      <section id="plateStage" class="plate-stage" aria-label="复古鲶鱼手绘图谱画布">
+        <div class="plate-inner-frame" aria-hidden="true"></div>
+        <div class="plate-corner-label plate-tl">FIG. I–VI · <i>SCOBINANCISTRUS</i></div>
+        <div class="plate-corner-label plate-tr">RIO XINGU · TAPAJÓS · TOCANTINS</div>
+
+        <!-- Specimens rendered here dynamically -->
+        <div id="plateSpecimens" class="plate-specimens"></div>
+
+        <!-- 2D Stylized Amazon Blackwater Riverbed + Driftwood & Sunken Branches Frieze -->
+        <div class="riverbed-scenery" aria-hidden="true">
+          <img src="assets/scenery/amazon-blackwater-riverbed.svg" alt="" class="riverbed-svg">
+          <div class="riverbed-caption">AMAZON BLACKWATER BIOTOPE · 沉木枯枝与河床底景</div>
+        </div>
+      </section>
+
+      <!-- 2. Lightweight Beginner Card Grid (Toggleable on desktop, default compact layout on mobile) -->
+      <section id="cardsStage" class="cards-stage hidden" aria-label="轻量化鲶鱼博物卡片">
+        <div id="cardsGrid" class="cards-grid"></div>
+      </section>
+
+      <!-- 3. Water Parameter Star Map (Temp × pH Interactive Compatibility Atlas) -->
+      <section id="starmapStage" class="starmap-stage hidden" aria-label="水质生态星图">
+        <div class="starmap-canvas" id="starmapCanvas">
+          <div class="axis-label axis-top">↑ 喜高温急流（28–30°C）</div>
+          <div class="axis-label axis-bottom">↓ 温暖适中（25–27°C）</div>
+          <div class="axis-label axis-left">← 偏弱酸软水（pH 5.5–6.2）</div>
+          <div class="axis-label axis-right">中性偏弱酸（pH 6.6–7.2） →</div>
+          <div class="axis-crosshair-x" aria-hidden="true"></div>
+          <div class="axis-crosshair-y" aria-hidden="true"></div>
+          <div id="starmapBandOverlay" class="starmap-band-overlay" aria-hidden="true"></div>
+          <div id="starmapPoints" class="starmap-points"></div>
+        </div>
+        <p class="stage-hint">当前为 <strong>✦ 水质生态星图</strong>：按各品种适宜水温中值（纵轴）与适宜 pH 中值（横轴）自动定位；悬停可预览该鱼的水质舒适区间，点击查阅详尽饲养卡片。</p>
+      </section>
+
+      <p class="stage-hint" id="plateHint">轻触画布中任意一条鲶鱼，查阅其 <strong>编号、原产流域、水温与 pH 舒适盘、底沙/造景及饲养注意点</strong>；悬停可速览核心参数。</p>
+
+      <!-- Empty Filter State -->
+      <div id="emptyState" class="empty-state hidden">
+        <p>当前筛选条件下未匹配到鲶鱼品种。</p>
+        <button type="button" id="resetFiltersBtn" class="pill-btn">重置全部筛选</button>
+      </div>
+    </main>
+
+    <!-- Dotted-Leader Archival Species Index (inspired by bird.mykkai.com) -->
+    <section class="index-section" aria-label="物种图鉴索引">
+      <div class="section-head">
+        <h2>物种图鉴索引</h2>
+        <span class="mono section-sub">INDEX · 按 L 编号排序 · 点击直达档案</span>
+      </div>
+      <div id="speciesIndex" class="species-index"></div>
+    </section>
+
+    <!-- Collapsible Museum Notes & Non-Profit Attribution Accordion -->
+    <section class="notes-section">
+      <details class="notes-accordion">
+        <summary>博物志说明、图像规范与非营利数据出处</summary>
+        <div class="notes-body">
+          <div class="notes-col">
+            <h3>图像重绘与形态写实规范</h3>
+            <p>本站不直接挪用任何第三方摄影原图。所有鱼类图像均以健康成年雄性完整侧视图为生物学参考，经由全彩自然水彩手绘管线重绘，彻底去除背景与造景、弱化水体反光与生硬黑边、统一鱼头朝左，并对明确的野生残鳍做克制的健康复原，不夸大眼部或鳍形。</p>
+          </div>
+          <div class="notes-col">
+            <h3>轻量化信息原则（必填与可选）</h3>
+            <p>面向初级饲养者，每条鱼在第一眼即清晰呈现<strong>编号、外貌、原产地、水温与 pH</strong>；底沙材质与造景建议遵循“有确切共识才展示、存疑则隐藏”原则，杜绝凭空编造。</p>
+          </div>
+          <div class="notes-col">
+            <h3>非营利专业参考数据库</h3>
+            <ul>
+              <li><a href="https://www.planetcatfish.com/arn/numbers.php?mode=l" target="_blank" rel="noopener">PlanetCatfish</a>（全球非营利社区 Cat-eLog）</li>
+              <li><a href="https://www.l-welse.com/index.php?page=l1" target="_blank" rel="noopener">L-Welse.com</a> &amp; <a href="https://www.suedamerikafans.de/wels-datenbank/" target="_blank" rel="noopener">Südamerikafans.de</a>（德国非商业 L 编号数据库）</li>
+              <li><a href="https://silurus.acnatsci.org/" target="_blank" rel="noopener">All Catfish Species Inventory (ACSI)</a> &amp; <a href="https://www.scotcat.com/" target="_blank" rel="noopener">ScotCat</a>（美/英非营利学术与科普库）</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+    </section>
+  </div>
+
+  <!-- Specimen Detail Modal Dialog -->
+  <dialog id="detailDialog" class="detail-dialog" aria-labelledby="dialogTitle">
+    <div class="dialog-shell">
+      <header class="dialog-topbar">
+        <div class="dialog-top-id">
+          <span class="mono dialog-code" id="dTopCode">L014</span>
+          <span class="dialog-top-name" id="dTopName">黄金达摩</span>
+        </div>
+        <button type="button" id="dialogClose" class="close-btn" aria-label="关闭详情">✕ 关闭</button>
+      </header>
+
+      <div class="dialog-body">
+        <!-- Left Visual Stage: Water Parameter Dial + 2D Living Fish -->
+        <div class="dialog-left">
+          <div class="specimen-stage">
+            <svg id="dCompassSvg" class="compass-svg" viewBox="0 0 380 380" aria-hidden="true"></svg>
+            <div class="specimen-fish-wrap" id="dFishWrap">
+              <img id="dFishImg" src="" alt="" class="specimen-fish-img">
+            </div>
+            <div class="compass-badge compass-badge-temp" id="dCompassTemp">26–30°C</div>
+            <div class="compass-badge compass-badge-ph" id="dCompassPh">pH 6.0–7.2</div>
+          </div>
+
+          <div class="stage-controls">
+            <button type="button" id="dLiveToggle" class="dialog-pill active" aria-pressed="true">暂停动态</button>
+            <button type="button" id="dCopyLink" class="dialog-pill">复制图鉴链接</button>
+          </div>
+          <p class="stage-caption" id="dSummary"></p>
+        </div>
+
+        <!-- Right Archival Info Column -->
+        <div class="dialog-right">
+          <div class="species-heading">
+            <div class="name-line">
+              <h2 id="dialogTitle">黄金达摩</h2>
+              <span class="alias-text" id="dAlias"></span>
+            </div>
+            <p class="latin-line"><i id="dScientific"></i> · <span id="dNameEn"></span></p>
+            <div class="badge-strip" id="dBadges"></div>
+          </div>
+
+          <!-- Core Required Parameters -->
+          <dl class="specs-dl" id="dSpecs"></dl>
+
+          <!-- Native Origin & South America River Basin Map Box -->
+          <div class="origin-box">
+            <div class="origin-box-head">原生地与南美流域分布</div>
+            <div class="origin-box-body">
+              <div class="basin-map-wrap" id="dBasinMap"></div>
+              <div class="origin-text">
+                <p class="origin-main" id="dOriginMain"></p>
+                <div class="origin-chips" id="dOriginChips"></div>
+                <p class="origin-biotope" id="dOriginBiotope"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Strictly Conditional Optional Environment Box (Substrate / Hardscape) -->
+          <div class="env-box hidden" id="dEnvBox">
+            <div class="env-box-head">底沙与造景建议 <span class="mono env-tag">VERIFIED</span></div>
+            <dl class="env-dl" id="dEnvDl"></dl>
+          </div>
+
+          <!-- Beginner Care Notes -->
+          <div class="care-block">
+            <h3>饲养核心注意点</h3>
+            <ul class="care-list" id="dCareList"></ul>
+          </div>
+
+          <!-- Non-Profit Sources -->
+          <div class="sources-block">
+            <span class="mono sources-label">参考来源：</span>
+            <span id="dSources" class="sources-links"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

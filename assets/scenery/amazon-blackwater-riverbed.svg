@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 280" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <!-- Soft Amazon blackwater tannin atmospheric wash rising gently into parchment -->
+    <linearGradient id="blackwaterWash" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6B4423" stop-opacity="0"/>
+      <stop offset="35%" stop-color="#6B4423" stop-opacity="0.045"/>
+      <stop offset="72%" stop-color="#4A2E16" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#311D0D" stop-opacity="0.28"/>
+    </linearGradient>
+
+    <!-- Layered sandy riverbed fills (warm tannin-tinted silica sand) -->
+    <linearGradient id="sandFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DECBA8" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#C7AE83" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="sandMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D2BA90" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#B09062" stop-opacity="0.96"/>
+    </linearGradient>
+    <linearGradient id="sandNear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#BFA072" stop-opacity="0.94"/>
+      <stop offset="100%" stop-color="#8F6E45" stop-opacity="0.98"/>
+    </linearGradient>
+
+    <!-- 2D hand-painted watercolor driftwood tones -->
+    <linearGradient id="woodMain" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6E4E33"/>
+      <stop offset="55%" stop-color="#533822"/>
+      <stop offset="100%" stop-color="#382314"/>
+    </linearGradient>
+    <linearGradient id="woodFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8B6B4D" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#5E432C" stop-opacity="0.78"/>
+    </linearGradient>
+    <linearGradient id="pebbleTone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9A8368"/>
+      <stop offset="100%" stop-color="#63503C"/>
+    </linearGradient>
+    <linearGradient id="leafOchre" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9E5E33"/>
+      <stop offset="100%" stop-color="#5E3318"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 1. Atmospheric blackwater tannin wash -->
+  <rect width="1600" height="280" fill="url(#blackwaterWash)"/>
+
+  <!-- 2. Delicate subtle underwater current filaments -->
+  <g fill="none" stroke="#6B4828" stroke-width="1" opacity="0.16" stroke-linecap="round">
+    <path d="M 80 120 C 240 108, 420 132, 620 118"/>
+    <path d="M 740 105 C 940 94, 1140 116, 1380 102"/>
+    <path d="M 320 154 C 520 144, 720 162, 960 150"/>
+    <path d="M 1060 146 C 1220 136, 1380 152, 1540 142"/>
+  </g>
+
+  <!-- 3. Distant pale driftwood silhouettes & submerged twigs -->
+  <g fill="url(#woodFar)" stroke="#4A321F" stroke-width="0.9" stroke-opacity="0.28">
+    <!-- Far left sunken snag -->
+    <path d="M -20 230 C 70 198, 175 170, 295 162 C 340 159, 388 164, 434 150 C 440 148, 444 154, 434 160 C 392 174, 344 176, 292 184 C 205 198, 115 218, 10 250 Z"/>
+    <path d="M 218 174 C 248 148, 282 128, 322 114 C 328 112, 330 118, 322 123 C 288 139, 258 158, 238 178 Z"/>
+    <!-- Far right sunken branch -->
+    <path d="M 1620 228 C 1510 194, 1390 168, 1264 160 C 1204 156, 1148 162, 1094 148 C 1086 146, 1084 153, 1096 159 C 1152 174, 1212 175, 1272 184 C 1380 199, 1495 224, 1620 254 Z"/>
+    <path d="M 1344 172 C 1314 144, 1280 124, 1240 108 C 1234 106, 1232 112, 1242 118 C 1276 135, 1304 154, 1326 176 Z"/>
+  </g>
+
+  <!-- 4. Far sandy riverbed contour -->
+  <path d="M 0 218 C 220 198, 440 206, 680 216 C 940 227, 1220 196, 1600 214 L 1600 280 L 0 280 Z"
+        fill="url(#sandFar)"/>
+
+  <!-- 5. Mid sandy riverbed bank with gentle river ripples -->
+  <path d="M 0 232 C 190 216, 380 236, 610 228 C 850 220, 1080 238, 1340 222 C 1450 215, 1530 224, 1600 228 L 1600 280 L 0 280 Z"
+        fill="url(#sandMid)"/>
+
+  <!-- 6. Foreground Hero Driftwood & Gnarled Submerged Branches (Left & Right) -->
+  <!-- Left Hero Driftwood Root Cluster -->
+  <g id="driftwood-left">
+    <path d="M -30 264
+             C 56 236, 132 204, 212 184
+             C 278 168, 354 162, 424 146
+             C 454 139, 482 126, 504 114
+             C 510 111, 514 118, 504 126
+             C 476 144, 438 158, 392 169
+             C 424 173, 456 176, 488 186
+             C 495 188, 492 195, 480 194
+             C 432 188, 376 184, 318 192
+             C 256 201, 200 222, 138 250
+             C 192 246, 250 248, 306 264
+             L 264 276
+             C 202 262, 136 262, 68 278
+             L -30 280 Z"
+          fill="url(#woodMain)" stroke="#2C1A0E" stroke-width="1.1" stroke-opacity="0.46" stroke-linejoin="round"/>
+    <!-- Delicate side twigs arching gracefully into the blackwater -->
+    <path d="M 162 200 C 188 164, 224 132, 268 106 C 274 103, 278 109, 270 115 C 232 142, 202 172, 184 202 Z"
+          fill="url(#woodMain)" stroke="#2C1A0E" stroke-width="0.9" stroke-opacity="0.42"/>
+    <path d="M 210 156 C 234 146, 262 140, 290 138 C 295 138, 295 144, 288 145 C 262 148, 238 155, 216 164 Z"
+          fill="url(#woodMain)" stroke="#2C1A0E" stroke-width="0.8" stroke-opacity="0.38"/>
+    <path d="M 284 174 C 314 150, 344 130, 382 114 C 388 112, 390 118, 382 123 C 348 139, 322 158, 302 178 Z"
+          fill="url(#woodMain)" stroke="#2C1A0E" stroke-width="0.85" stroke-opacity="0.4"/>
+    <!-- Subtle watercolor bark grain strokes -->
+    <g fill="none" stroke="#241409" stroke-width="0.85" opacity="0.32" stroke-linecap="round">
+      <path d="M 38 252 C 118 224, 198 198, 294 180"/>
+      <path d="M 86 244 C 156 220, 232 200, 332 184"/>
+      <path d="M 178 190 C 204 162, 232 138, 260 118"/>
+      <path d="M 308 176 C 362 164, 418 154, 474 134"/>
+    </g>
+  </g>
+
+  <!-- Right Hero Driftwood & Twisted Sunken Branch Cluster -->
+  <g id="driftwood-right">
+    <path d="M 1630 262
+             C 1544 234, 1464 204, 1380 186
+             C 1312 171, 1236 164, 1164 148
+             C 1134 141, 1106 128, 1084 116
+             C 1078 113, 1074 120, 1084 128
+             C 1114 146, 1152 160, 1198 172
+             C 1164 176, 1130 182, 1098 194
+             C 1092 196, 1096 203, 1108 201
+             C 1156 192, 1212 188, 1272 196
+             C 1336 204, 1396 226, 1458 252
+             C 1404 248, 1344 252, 1286 268
+             L 1328 278
+             C 1392 264, 1460 264, 1532 280
+             L 1630 280 Z"
+          fill="url(#woodMain)" stroke="#2C1A0E" stroke-width="1.1" stroke-opacity="0.46" stroke-linejoin="round"/>
+    <!-- Delicate right twigs -->
+    <path d="M 1424 200 C 1396 162, 1358 130, 1314 104 C 1308 100, 1304 106, 1312 112 C 1350 139, 1382 170, 1402 202 Z"
+          fill="url(#woodMain)" stroke="#2C1A0E" stroke-width="0.9" stroke-opacity="0.42"/>
+    <path d="M 1372 154 C 1346 144, 1318 138, 1290 136 C 1284 136, 1284 142, 1292 143 C 1318 146, 1344 153, 1366 162 Z"
+          fill="url(#woodMain)" stroke="#2C1A0E" stroke-width="0.8" stroke-opacity="0.38"/>
+    <path d="M 1298 174 C 1268 150, 1236 132, 1198 118 C 1192 116, 1190 122, 1198 127 C 1232 141, 1260 159, 1280 179 Z"
+          fill="url(#woodMain)" stroke="#2C1A0E" stroke-width="0.85" stroke-opacity="0.4"/>
+    <g fill="none" stroke="#241409" stroke-width="0.85" opacity="0.32" stroke-linecap="round">
+      <path d="M 1554 252 C 1474 224, 1392 200, 1296 182"/>
+      <path d="M 1504 244 C 1432 220, 1354 202, 1256 186"/>
+      <path d="M 1408 188 C 1382 160, 1352 136, 1322 116"/>
+    </g>
+  </g>
+
+  <!-- 7. Center-low slender sunken twig bridge -->
+  <path d="M 636 256 C 724 238, 824 232, 926 244 C 958 248, 988 242, 1018 232 C 1024 230, 1026 236, 1018 240 C 986 252, 952 258, 916 254 C 820 244, 728 249, 646 264 Z"
+        fill="url(#woodMain)" opacity="0.72" stroke="#2C1A0E" stroke-width="0.8" stroke-opacity="0.35"/>
+
+  <!-- 8. Near foreground sandy riverbed contour -->
+  <path d="M 0 256 C 240 244, 480 264, 780 254 C 1060 244, 1340 262, 1600 250 L 1600 280 L 0 280 Z"
+        fill="url(#sandNear)"/>
+
+  <!-- 9. Smooth Amazonian river pebbles & boulders (Xingu / Tapajos granite cobbles) -->
+  <g fill="url(#pebbleTone)" stroke="#3B2B1B" stroke-width="0.9" stroke-opacity="0.38">
+    <ellipse cx="148" cy="256" rx="34" ry="13" transform="rotate(-4 148 256)"/>
+    <ellipse cx="198" cy="264" rx="22" ry="9" transform="rotate(6 198 264)"/>
+    <ellipse cx="372" cy="258" rx="28" ry="11" transform="rotate(-3 372 258)"/>
+    <ellipse cx="412" cy="266" rx="16" ry="7"/>
+    <ellipse cx="622" cy="260" rx="24" ry="9" transform="rotate(4 622 260)"/>
+    <ellipse cx="776" cy="264" rx="36" ry="12" transform="rotate(-2 776 264)"/>
+    <ellipse cx="826" cy="268" rx="18" ry="7" transform="rotate(5 826 268)"/>
+    <ellipse cx="1048" cy="258" rx="26" ry="10" transform="rotate(-5 1048 258)"/>
+    <ellipse cx="1216" cy="262" rx="32" ry="12" transform="rotate(3 1216 262)"/>
+    <ellipse cx="1434" cy="258" rx="38" ry="14" transform="rotate(-4 1434 258)"/>
+  </g>
+
+  <!-- 10. Fallen Amazon blackwater forest leaves (Catappa / Igapo botanical litter) -->
+  <g fill="url(#leafOchre)" stroke="#3B200F" stroke-width="0.75" stroke-opacity="0.42" opacity="0.84">
+    <path d="M 272 250 C 288 240, 314 242, 326 254 C 310 262, 286 260, 272 250 Z"/>
+    <path d="M 504 258 C 522 246, 550 248, 564 260 C 546 268, 520 268, 504 258 Z"/>
+    <path d="M 692 252 C 708 243, 730 244, 742 254 C 726 261, 706 261, 692 252 Z"/>
+    <path d="M 946 260 C 964 249, 990 250, 1004 261 C 986 270, 962 269, 946 260 Z"/>
+    <path d="M 1126 252 C 1142 242, 1168 244, 1180 255 C 1164 263, 1140 262, 1126 252 Z"/>
+    <path d="M 1318 254 C 1334 245, 1356 246, 1368 257 C 1352 265, 1332 264, 1318 254 Z"/>
+  </g>
+
+  <!-- Subtle sand stipple dots for watercolor riverbed texture -->
+  <g fill="#5C4124" opacity="0.24">
+    <circle cx="96" cy="264" r="1.4"/><circle cx="242" cy="268" r="1.2"/><circle cx="338" cy="262" r="1.5"/>
+    <circle cx="468" cy="268" r="1.3"/><circle cx="586" cy="266" r="1.1"/><circle cx="672" cy="268" r="1.4"/>
+    <circle cx="878" cy="264" r="1.3"/><circle cx="998" cy="268" r="1.5"/><circle cx="1102" cy="264" r="1.2"/>
+    <circle cx="1264" cy="268" r="1.4"/><circle cx="1386" cy="264" r="1.3"/><circle cx="1518" cy="266" r="1.5"/>
+  </g>
+</svg>
