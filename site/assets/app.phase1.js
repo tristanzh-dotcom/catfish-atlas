@@ -1453,30 +1453,14 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=8769-
     const imgEl = document.getElementById('portalFishImg');
     if (!imgEl) return;
 
-    const FALLBACK_IMAGES = [
-      '../pufferfish-atlas/assets/fish/puf-0001.png',
-      '../pufferfish-atlas/assets/fish/puf-0002.png',
-      '../pufferfish-atlas/assets/fish/puf-0003.png',
-      '../pufferfish-atlas/assets/fish/puf-0013.png',
-      '../pufferfish-atlas/assets/fish/puf-0015.png',
-      '../pufferfish-atlas/assets/fish/puf-0017.png',
+    const pool = [
+      '../pufferfish-atlas/assets/fish/thumb/puf-0001.webp',
+      '../pufferfish-atlas/assets/fish/thumb/puf-0002.webp',
+      '../pufferfish-atlas/assets/fish/thumb/puf-0003.webp',
+      '../pufferfish-atlas/assets/fish/thumb/puf-0013.webp',
+      '../pufferfish-atlas/assets/fish/thumb/puf-0015.webp',
+      '../pufferfish-atlas/assets/fish/thumb/puf-0017.webp',
     ];
-
-    let pool = [];
-    try {
-      const res = await fetch('../pufferfish-atlas/data/pufferfish.json');
-      if (res.ok) {
-        const data = await res.json();
-        const speciesList = Array.isArray(data) ? data : (data.species || []);
-        pool = speciesList
-          .map(sp => sp && sp.image)
-          .filter(Boolean)
-          .map(src => (src.startsWith('../') || src.startsWith('/') ? src : `../pufferfish-atlas/${src}`));
-      }
-    } catch (_) {
-      // Fall back to curated list if offline/unavailable
-    }
-    if (pool.length === 0) pool = FALLBACK_IMAGES;
 
     const HOLD_MS = 5500;
     const FADE_MS = 1800;
