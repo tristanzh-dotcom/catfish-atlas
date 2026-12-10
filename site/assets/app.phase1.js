@@ -1449,6 +1449,84 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=8769-
     });
   }
 
+  async function initPufferfishPortal() {
+    const imgEl = document.getElementById('portalFishImg');
+    if (!imgEl) return;
+
+    const FALLBACK_IMAGES = [
+      '../pufferfish-atlas/assets/fish/puf-0001.png',
+      '../pufferfish-atlas/assets/fish/puf-0002.png',
+      '../pufferfish-atlas/assets/fish/puf-0003.png',
+      '../pufferfish-atlas/assets/fish/puf-0013.png',
+      '../pufferfish-atlas/assets/fish/puf-0015.png',
+      '../pufferfish-atlas/assets/fish/puf-0017.png',
+    ];
+
+    let pool = [];
+    try {
+      const res = await fetch('../pufferfish-atlas/data/pufferfish.json');
+      if (res.ok) {
+        const data = await res.json();
+        const speciesList = Array.isArray(data) ? data : (data.species || []);
+        pool = speciesList
+          .map(sp => sp && sp.image)
+          .filter(Boolean)
+          .map(src => (src.startsWith('../') || src.startsWith('/') ? src : `../pufferfish-atlas/${src}`));
+      }
+    } catch (_) {
+      // Fall back to curated list if offline/unavailable
+    }
+    if (pool.length === 0) pool = FALLBACK_IMAGES;
+
+    const HOLD_MS = 5500;
+    const FADE_MS = 1800;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const pickNext = exclude => {
+      if (pool.length <= 1) return pool[0];
+      const candidates = pool.filter(u => u !== exclude);
+      return candidates[Math.floor(Math.random() * candidates.length)];
+    };
+
+    const preload = url => new Promise(resolve => {
+      const probe = new Image();
+      probe.onload = () => resolve(true);
+      probe.onerror = () => resolve(false);
+      probe.src = url;
+    });
+
+    let currentUrl = pickNext(null);
+    await preload(currentUrl);
+    imgEl.src = currentUrl;
+    imgEl.classList.add('is-visible');
+
+    if (reducedMotion || pool.length <= 1) return;
+
+    const scheduleNext = () => {
+      window.setTimeout(async () => {
+        const nextUrl = pickNext(currentUrl);
+        const ready = await preload(nextUrl);
+        if (!ready) {
+          scheduleNext();
+          return;
+        }
+        imgEl.classList.remove('is-visible');
+        window.setTimeout(() => {
+          currentUrl = nextUrl;
+          imgEl.src = currentUrl;
+          requestAnimationFrame(() => {
+            imgEl.classList.add('is-visible');
+            scheduleNext();
+          });
+        }, FADE_MS);
+      }, HOLD_MS);
+    };
+
+    scheduleNext();
+  }
+
+  initPufferfishPortal().catch(err => console.warn('Pufferfish portal init skipped:', err));
+
   initialize().catch(e => {
     console.error(e);
     let s = document.createElement("p");

@@ -652,3 +652,95 @@ body[data-view] .hud-view-actions .index-pill-btn { width: auto; height: 32px; p
 :is(.is-swim-glide, .hover-swim-canvas) {
   transform: translate3d(0, 0, 0) scale(1.02) !important;
 }
+
+/* ========================================================================
+   BOTTOM-LEFT CROSS-ATLAS PORTAL (PUFFERFISH ATLAS)
+   ======================================================================== */
+.portal-switch {
+  position: fixed;
+  left: 28px;
+  bottom: 24px;
+  z-index: 24;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  text-decoration: none;
+  color: var(--text-secondary, #b5b0a4);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 260ms ease, transform 260ms ease;
+}
+
+.portal-switch:hover,
+.portal-switch:focus-visible {
+  color: var(--text-primary, #eceae4);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.portal-switch:focus-visible .portal-label {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.portal-fish-stage {
+  width: 120px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.portal-fish-img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 1800ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55));
+}
+
+.portal-fish-img.is-visible {
+  opacity: 1;
+}
+
+.portal-label {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+}
+
+@media (max-width: 900px) {
+  .portal-switch {
+    left: 16px;
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+    gap: 4px;
+    padding: 4px 6px;
+  }
+
+  .portal-fish-stage {
+    width: 96px;
+    height: 42px;
+  }
+
+  .portal-label {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portal-switch,
+  .portal-fish-img {
+    transition: none;
+  }
+}
