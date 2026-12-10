@@ -1,0 +1,288 @@
+1440×900 panorama scroll offsets: 0, 653, 1306, 1958, 2611, 3264
+[
+  {
+    "width": 1440,
+    "height": 900,
+    "fish": 88,
+    "marks": 16,
+    "subheadings": 0,
+    "minGap": 13.625,
+    "minWatermarkGap": 13.671875,
+    "overflow": 0,
+    "minEdge": 48.5625,
+    "bottomRoom": 140.171875,
+    "giants": {
+      "left": 82.46875,
+      "right": 854.78125,
+      "top": 1969,
+      "bottom": 2985.375,
+      "markY": 2157,
+      "aboveMark": 3,
+      "maxInBand": 3
+    },
+    "rapids": {
+      "left": 903.296875,
+      "right": 1353.484375,
+      "top": 2037,
+      "bottom": 2838.28125,
+      "markY": 2037,
+      "aboveMark": 0,
+      "maxInBand": 2
+    },
+    "discs": {
+      "left": 841.296875,
+      "right": 1313.046875,
+      "top": 2868,
+      "bottom": 3403.28125,
+      "markY": 2868,
+      "aboveMark": 0,
+      "maxInBand": 2
+    },
+    "spiny": {
+      "left": 302.15625,
+      "right": 760.421875,
+      "top": 3070,
+      "bottom": 3313.375,
+      "markY": 3070,
+      "aboveMark": 0,
+      "maxInBand": 2
+    },
+    "armored": {
+      "left": 241.515625,
+      "right": 676.1875,
+      "top": 3527.5,
+      "bottom": 3923.328125,
+      "markY": 3527.5,
+      "aboveMark": 0,
+      "maxInBand": 2
+    },
+    "whiptails": {
+      "left": 763.796875,
+      "right": 1198.46875,
+      "top": 3591.5,
+      "bottom": 3815.875,
+      "markY": 3591.5,
+      "aboveMark": 0,
+      "maxInBand": 2
+    },
+    "stageLeft": 0,
+    "usable": 1347.84,
+    "rightTitleGap": 80.328125,
+    "rightOpeningFish": [
+      215.578125,
+      223.375,
+      368.578125
+    ],
+    "added": [
+      {
+        "withinGroup": true,
+        "nearestPeer": 13.71875
+      },
+      {
+        "withinGroup": true,
+        "nearestPeer": 13.71875
+      },
+      {
+        "withinGroup": true,
+        "nearestPeer": 13.71875
+      }
+    ],
+    "buttonPadding": 8.015625,
+    "buttonFits": true,
+    "headingClearance": 6.984375,
+    "transitionGap": 72,
+    "loadingInitially": 0,
+    "loaded": 88,
+    "longTasksDuringScrollMs": []
+  },
+  {
+    "width": 854,
+    "height": 858,
+    "fish": 88,
+    "marks": 16,
+    "subheadings": 0,
+    "minGap": 13.53125,
+    "minWatermarkGap": 13.5625,
+    "overflow": 0,
+    "minEdge": 28.59375,
+    "bottomRoom": 139.53125,
+    "giants": {
+      "left": 48.90625,
+      "right": 506.921875,
+      "top": 1969,
+      "bottom": 2993.375,
+      "markY": 2184,
+      "aboveMark": 3,
+      "maxInBand": 3
+    },
+    "rapids": {
+      "left": 535.703125,
+      "right": 802.6875,
+      "top": 2037,
+      "bottom": 2824.828125,
+      "markY": 2037,
+      "aboveMark": 0,
+      "maxInBand": 2
+    },
+    "discs": {
+      "left": 498.9375,
+      "right": 778.703125,
+      "top": 2855,
+      "bottom": 3390.921875,
+      "markY": 2855,
+      "aboveMark": 0,
+      "maxInBand": 2
+    },
+    "spiny": {
+      "left": 179.203125,
+      "right": 450.96875,
+      "top": 3078,
+      "bottom": 3328.015625,
+      "markY": 3078,
+      "aboveMark": 0,
+      "maxInBand": 2
+    },
+    "armored": {
+      "left": 143.21875,
+      "right": 401.015625,
+      "top": 3512.125,
+      "bottom": 3921.59375,
+      "markY": 3512.125,
+      "aboveMark": 0,
+      "maxInBand": 2
+    },
+    "whiptails": {
+      "left": 452.96875,
+      "right": 710.765625,
+      "top": 3576.125,
+      "bottom": 3776.046875,
+      "markY": 3576.125,
+      "aboveMark": 0,
+      "maxInBand": 2
+    },
+    "stageLeft": 0,
+    "usable": 799.344,
+    "rightTitleGap": 118.140625,
+    "rightOpeningFish": [
+      239.875,
+      257.421875,
+      366.875
+    ],
+    "added": [
+      {
+        "withinGroup": true,
+        "nearestPeer": 14.4375
+      },
+      {
+        "withinGroup": true,
+        "nearestPeer": 14.4375
+      },
+      {
+        "withinGroup": true,
+        "nearestPeer": 13.625
+      }
+    ],
+    "buttonPadding": 8.015625,
+    "buttonFits": true,
+    "headingClearance": 22.984375,
+    "transitionGap": 68.64,
+    "loadingInitially": 0,
+    "loaded": 88,
+    "longTasksDuringScrollMs": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "fish": 88,
+    "marks": 16,
+    "subheadings": 0,
+    "minGap": 15.625,
+    "minWatermarkGap": 15.609375,
+    "overflow": 0,
+    "minEdge": 18,
+    "bottomRoom": 140.171875,
+    "giants": {
+      "left": 18,
+      "right": 372,
+      "top": 6864,
+      "bottom": 8168.375,
+      "markY": 6864,
+      "aboveMark": 0,
+      "maxInBand": 2
+    },
+    "rapids": {
+      "left": 18,
+      "right": 372,
+      "top": 5163,
+      "bottom": 5961.28125,
+      "markY": 5163,
+      "aboveMark": 0,
+      "maxInBand": 2
+    },
+    "discs": {
+      "left": 18,
+      "right": 372,
+      "top": 6293,
+      "bottom": 6811.828125,
+      "markY": 6293,
+      "aboveMark": 0,
+      "maxInBand": 2
+    },
+    "spiny": {
+      "left": 18,
+      "right": 372,
+      "top": 6013,
+      "bottom": 6241.375,
+      "markY": 6013,
+      "aboveMark": 0,
+      "maxInBand": 2
+    },
+    "armored": {
+      "left": 18,
+      "right": 372,
+      "top": 8288.015625,
+      "bottom": 8662.84375,
+      "markY": 8288.015625,
+      "aboveMark": 0,
+      "maxInBand": 2
+    },
+    "whiptails": {
+      "left": 18,
+      "right": 372.0625,
+      "top": 8735.015625,
+      "bottom": 8925.84375,
+      "markY": 8735.015625,
+      "aboveMark": 0,
+      "maxInBand": 2
+    },
+    "stageLeft": 0,
+    "usable": 354,
+    "rightTitleGap": 1749.25,
+    "rightOpeningFish": [
+      1852.5,
+      1862.5,
+      1997.5
+    ],
+    "added": [
+      {
+        "withinGroup": false,
+        "nearestPeer": 15.71875
+      },
+      {
+        "withinGroup": true,
+        "nearestPeer": 15.71875
+      },
+      {
+        "withinGroup": false,
+        "nearestPeer": 15.71875
+      }
+    ],
+    "buttonPadding": 13.46875,
+    "buttonFits": true,
+    "headingClearance": 24.984375,
+    "transitionGap": 67.52,
+    "loadingInitially": 0,
+    "loaded": 88,
+    "longTasksDuringScrollMs": []
+  }
+]

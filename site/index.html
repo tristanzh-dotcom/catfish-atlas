@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-ver="8769-names-20261209">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0c0e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="异形鱼图鉴" />
+  <link rel="manifest" href="atlas.webmanifest?v=trio" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/atlas-icon-trio-180.png" />
+  <title>LORICARIIDAE · 南美异形鱼流域图鉴 | Museum Digital Atlas</title>
+  <link rel="preload" as="font" type="font/woff2" href="https://tz-mykkai-site.oss-cn-hangzhou.aliyuncs.com/catfish-atlas/v2/assets/fonts/NotoSansSC-core.woff2" crossorigin />
+  <link rel="preload" as="fetch" href="data/catfish.json?v=8769-names-20261209" crossorigin />
+  <link rel="preload" as="fetch" href="data/basin-rivers.json?v=8769-names-20261209" crossorigin />
+  <link rel="stylesheet" href="assets/styles.19460d93.css?v=8769-starmap-88-r3-perf1" />
+  <link rel="stylesheet" href="assets/three-tier.css?v=8769-20261209-r4" />
+  <link rel="stylesheet" href="assets/phone-landscape.css?v=2" />
+  <link rel="modulepreload" href="assets/atlas-runtime.js?v=8769-20261209-r2" />
+  <link rel="modulepreload" href="assets/drift.js?v=8769-phone-landscape-1" />
+</head>
+<body data-view="map" data-genus="ALL" data-tier="1">
+  <!-- Continuous Dark Museum Exhibition Canvas -->
+  <div class="atlas-app" id="atlasApp">
+
+    <!-- ===================================================================
+         PERSISTENT SHARED CHROME (Zero Flicker across MAP ↔ INDEX)
+         =================================================================== -->
+    <header class="hud-title" aria-label="Atlas Title">
+      <h1 class="exhibition-h1" lang="la">LORICARIIDAE</h1>
+      <div class="hud-subtitles">
+        <p class="exhibition-zh" id="hudSubtitleMap">南美异形鱼流域图鉴</p>
+        <p class="exhibition-zh" id="hudSubtitleIndex">全物种标本星图</p>
+      </div>
+      <p class="exhibition-micro" id="atlasCounts"></p>
+    </header>
+
+    <button type="button" class="hud-pill-outline books-entry" id="openBooksBtn"><span class="atlas-latin">L-number</span>编号</button>
+
+    <!-- ===================================================================
+         VIEW 1 & 2: HOMEPAGE BASIN MAP + GENUS FILTER TRAY
+         =================================================================== -->
+    <section class="view-layer view-map is-active" id="viewMap" aria-label="Amazon Basin Map View">
+      <div class="basin-stage" id="basinStage">
+        <div class="basin-camera" id="basinCamera">
+          <div class="basin-footprint">
+            <!-- Full South America darkroom emerald relief, coordinate-locked to [-102, -35, -22, 13] -->
+            <img
+              class="relief-map-img"
+              src="assets/maps/sa-relief-2k.webp"
+              srcset="assets/maps/sa-relief-1k.webp 1376w, assets/maps/sa-relief-2k.webp 2752w"
+              sizes="(min-aspect-ratio: 43/24) 179.17vh, 100vw"
+              width="1376" height="768"
+              decoding="async"
+              fetchpriority="high"
+              alt="南美全境地形浮雕与水系"
+              draggable="false"
+            />
+            <img
+              class="map-contours"
+              fetchpriority="low"
+              src="assets/maps/sa-contours.svg"
+              width="1376" height="768"
+              decoding="async"
+              alt=""
+              draggable="false"
+            />
+            <div class="map-spotlight" aria-hidden="true"></div>
+            <div class="map-grain" aria-hidden="true"></div>
+            <div class="map-vignette" aria-hidden="true"></div>
+
+            <!-- Layer 1B & 2A: Coordinate-Locked 1376x768 Full South America SVG -->
+            <svg
+              class="basin-svg"
+              id="basinSvg"
+              viewBox="0 0 1376 768"
+              preserveAspectRatio="xMidYMid meet"
+            >
+              <defs>
+                <filter id="goldRiverGlow" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="2.1" result="blur1" />
+                  <feMerge>
+                    <feMergeNode in="blur1" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <g class="carto-labels" pointer-events="none">
+                <text x="1190" y="210" class="ocean-label">ATLANTIC OCEAN</text>
+                <text x="190" y="450" class="ocean-label">PACIFIC OCEAN</text>
+              </g>
+
+              <g id="svgRiversLayer"></g>
+              <g id="svgRiverLabelsLayer" pointer-events="none"></g>
+              <g id="svgLeaderLayer" pointer-events="none"></g>
+              <g id="svgPinsLayer"></g>
+            </svg>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="specimen-cards-layer" id="specimenCardsLayer"></div>
+      <div class="pin-tooltip" id="pinTooltip" role="tooltip" hidden></div>
+
+      <!-- View 2: Frosted-Glass Genus Filter Tray (属级开智横条) -->
+      <aside class="genus-tray" id="genusTray" aria-hidden="true" aria-labelledby="trayGenusTitle" inert>
+        <div class="genus-tray-viewport">
+          <div class="genus-tray-shell" id="genusTrayContent"></div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 4: 2D ORGANIC SPECIMEN ARCHIPELAGO (全物种标本星图)
+         =================================================================== -->
+    <section class="view-layer view-index" id="viewIndex" aria-hidden="true" aria-label="2D Specimen Archipelago">
+      <div class="archipelago-scroll" id="archipelagoScroll" role="region" aria-label="标本星图画布" tabindex="0">
+        <div class="archipelago-stage" id="archipelagoStage"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         PERSISTENT BOTTOM-CENTER GENUS PILL BAR (Shared Anchor)
+         =================================================================== -->
+    <nav class="hud-genus-bar" id="genusBar" aria-label="图鉴层级与策展分组">
+      <div class="tier-pills" id="tierPillList" role="group" aria-label="层级"></div>
+      <div class="star-ticks" id="starTicks" role="group" aria-label="全部展组"></div>
+      <div class="star-readout">
+        <button type="button" id="starReadoutBtn" aria-controls="starMobileIndex" aria-expanded="false">
+          <span id="starReadoutText"></span><span class="star-readout-caret" aria-hidden="true">▾</span>
+        </button>
+      </div>
+      <div class="star-mobile-index" id="starMobileIndex" role="group" aria-label="当前层级展组" hidden></div>
+      <div class="hud-view-actions">
+        <button type="button" class="hud-pill-outline drift-button" id="refreshDriftBtn" aria-controls="specimenCardsLayer" aria-label="换一批巡礼标本" disabled>✦ 巡礼</button>
+        <button type="button" class="index-pill-btn" id="openIndexBtn" aria-controls="viewIndex">INDEX<span class="star-view-label"> / 星图</span></button>
+      </div>
+    </nav>
+
+    <!-- ===================================================================
+         VIEW 3: CENTERED 78% SPECIMEN DETAIL MODAL (标本知识卡)
+         =================================================================== -->
+    <div class="modal-backdrop" id="specimenModalBackdrop" aria-hidden="true" inert>
+      <article class="specimen-modal" id="specimenModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="关闭标本知识卡">✕</button>
+        <div class="modal-spread-frame">
+          <div class="modal-spread-scroll" id="modalDetailScroll" tabindex="0" aria-label="标本档案">
+            <div class="modal-grid" id="modalGrid">
+              <div class="modal-visual">
+                <div class="modal-showcase">
+                  <div class="modal-showcase-spotlight"></div>
+                  <div class="modal-showcase-img" id="modalFishImg"></div>
+                </div>
+                <section class="modal-peers-block" id="modalPeersBlock"></section>
+              </div>
+              <div class="modal-archive">
+                <div class="modal-masthead">
+                  <header class="modal-taxo-head" id="modalTaxoHead"></header>
+                  <div class="modal-origin-strip" id="modalOriginStrip"></div>
+                </div>
+                <section class="modal-care-block" id="modalCareBlock" aria-label="饲养参数"></section>
+                <section class="modal-notes-block" id="modalNotesBlock"></section>
+                <footer class="modal-sources" id="modalSources"></footer>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <dialog class="book-reader" id="bookReader" aria-labelledby="readerTitle">
+      <header class="reader-header">
+        <h2 id="readerTitle"><span class="atlas-latin">L-number</span>编号</h2>
+        <button type="button" class="hud-pill-outline" id="closeBooksBtn">关闭</button>
+      </header>
+      <div id="readerBody" class="reader-body" aria-live="polite"></div>
+    </dialog>
+
+  </div>
+
+  <script type="module" src="assets/app.phase1.js?v=8769-20261209-r2"></script>
+</body>
+</html>

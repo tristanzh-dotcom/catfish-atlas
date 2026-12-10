@@ -1,0 +1,74 @@
+{
+  "url": "http://127.0.0.1:8769/#index",
+  "viewportPx": [
+    1440,
+    900
+  ],
+  "network": {
+    "downloadMbps": 20,
+    "latencyMs": 40,
+    "cacheDisabled": true
+  },
+  "readyMetric": "Navigation start to all fish visible within the scroll viewport having a thumbnail with nonzero naturalWidth",
+  "byteMetric": "Encoded thumbnail response bodies through the first network-idle observation",
+  "publishedUrl": "https://tz.mykkai.com/catfish-atlas/",
+  "publishedHtmlSha256": "35547406f580f970bd77a78b72c4687fa8c1b3e0d38d2e429ae86577f99c4640",
+  "versions": {
+    "8769-starmap-88-r3-fix1": {
+      "runs": [
+        {
+          "visibleReadyMs": 1305,
+          "thumbnailRequests": 55,
+          "thumbnailBytes": 2176442,
+          "mapBytes": 516038
+        },
+        {
+          "visibleReadyMs": 1224,
+          "thumbnailRequests": 55,
+          "thumbnailBytes": 2046034,
+          "mapBytes": 516038
+        },
+        {
+          "visibleReadyMs": 1330,
+          "thumbnailRequests": 55,
+          "thumbnailBytes": 2205234,
+          "mapBytes": 516038
+        }
+      ],
+      "median": {
+        "visibleReadyMs": 1305,
+        "thumbnailRequests": 55,
+        "thumbnailBytes": 2176442,
+        "mapBytes": 516038
+      }
+    },
+    "8769-starmap-88-r3-perf1": {
+      "runs": [
+        {
+          "visibleReadyMs": 984,
+          "thumbnailRequests": 36,
+          "thumbnailBytes": 1169968,
+          "mapBytes": 516038
+        },
+        {
+          "visibleReadyMs": 1047,
+          "thumbnailRequests": 36,
+          "thumbnailBytes": 1169968,
+          "mapBytes": 516038
+        },
+        {
+          "visibleReadyMs": 1018,
+          "thumbnailRequests": 36,
+          "thumbnailBytes": 1169968,
+          "mapBytes": 516038
+        }
+      ],
+      "median": {
+        "visibleReadyMs": 1018,
+        "thumbnailRequests": 36,
+        "thumbnailBytes": 1169968,
+        "mapBytes": 516038
+      }
+    }
+  }
+}

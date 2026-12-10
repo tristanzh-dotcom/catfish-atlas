@@ -1,0 +1,519 @@
+1440×900 panorama scroll offsets: 0, 683, 1366, 2048, 2731, 3414
+[
+  {
+    "width": 1440,
+    "height": 900,
+    "fish": 88,
+    "marks": 16,
+    "subheadings": 0,
+    "minGap": 13.625,
+    "minWatermarkGap": 13.671875,
+    "overflow": 0,
+    "minEdge": 48.5625,
+    "bottomRoom": 140.71875,
+    "groups": [
+      {
+        "id": "Scobinancistrus",
+        "tier": 1,
+        "left": 62.765625,
+        "right": 459.34375,
+        "top": 142.15625,
+        "bottom": 652.4375,
+        "aligned": true
+      },
+      {
+        "id": "Hypancistrus",
+        "tier": 1,
+        "left": 500.078125,
+        "right": 970.90625,
+        "top": 24.53125,
+        "bottom": 645.9375,
+        "aligned": false
+      },
+      {
+        "id": "Pseudacanthicus",
+        "tier": 1,
+        "left": 56.03125,
+        "right": 524.03125,
+        "top": 666.15625,
+        "bottom": 1274.4375,
+        "aligned": false
+      },
+      {
+        "id": "Hemiancistrus",
+        "tier": 1,
+        "left": 889.609375,
+        "right": 1380.65625,
+        "top": 27.609375,
+        "bottom": 342.34375,
+        "aligned": false
+      },
+      {
+        "id": "Panaqolus",
+        "tier": 1,
+        "left": 828.953125,
+        "right": 1336.171875,
+        "top": 802.828125,
+        "bottom": 1175.703125,
+        "aligned": false
+      },
+      {
+        "id": "Peckoltia",
+        "tier": 1,
+        "left": 471.765625,
+        "right": 844.203125,
+        "top": 588.0625,
+        "bottom": 1173.65625,
+        "aligned": false
+      },
+      {
+        "id": "Ancistrus",
+        "tier": 1,
+        "left": 1006.859375,
+        "right": 1391.4375,
+        "top": 356.515625,
+        "bottom": 820.796875,
+        "aligned": true
+      },
+      {
+        "id": "Panaque",
+        "tier": 1,
+        "left": 46.078125,
+        "right": 470.125,
+        "top": 1196.578125,
+        "bottom": 1729.890625,
+        "aligned": true
+      },
+      {
+        "id": "Leporacanthicus",
+        "tier": 1,
+        "left": 536.515625,
+        "right": 931.8125,
+        "top": 1217.03125,
+        "bottom": 1644.28125,
+        "aligned": false
+      },
+      {
+        "id": "Baryancistrus",
+        "tier": 1,
+        "left": 1004.171875,
+        "right": 1356.390625,
+        "top": 1201.703125,
+        "bottom": 1729,
+        "aligned": false
+      },
+      {
+        "id": "rapids-reef",
+        "tier": 2,
+        "left": 887.609375,
+        "right": 1371.875,
+        "top": 1903.109375,
+        "bottom": 2724.859375,
+        "aligned": false
+      },
+      {
+        "id": "spiny-flatheads",
+        "tier": 2,
+        "left": 198.859375,
+        "right": 661.5625,
+        "top": 2997.859375,
+        "bottom": 3424.234375,
+        "aligned": false
+      },
+      {
+        "id": "hillstream-discs",
+        "tier": 2,
+        "left": 899.734375,
+        "right": 1375.90625,
+        "top": 2738.578125,
+        "bottom": 3297.40625,
+        "aligned": false
+      },
+      {
+        "id": "river-giants",
+        "tier": 2,
+        "left": 68.359375,
+        "right": 871.578125,
+        "top": 1846.859375,
+        "bottom": 3179.234375,
+        "aligned": false
+      },
+      {
+        "id": "armored-relics",
+        "tier": 3,
+        "left": 235.484375,
+        "right": 738.390625,
+        "top": 3555.125,
+        "bottom": 4073.28125,
+        "aligned": false
+      },
+      {
+        "id": "whiptails-dwarves",
+        "tier": 3,
+        "left": 795.34375,
+        "right": 1205.4375,
+        "top": 3618.53125,
+        "bottom": 3888.28125,
+        "aligned": false
+      }
+    ],
+    "canvasTop": 0,
+    "centralTop": 24.53125,
+    "rightTop": 88.96875,
+    "cornerGap": 26.71875,
+    "buttonPadding": 15,
+    "buttonFits": true,
+    "hud": {
+      "width": 720,
+      "height": 48,
+      "center": 720
+    },
+    "loadingInitially": 0,
+    "loaded": 88,
+    "longTasksDuringScrollMs": []
+  },
+  {
+    "width": 854,
+    "height": 858,
+    "fish": 88,
+    "marks": 16,
+    "subheadings": 0,
+    "minGap": 13.53125,
+    "minWatermarkGap": 13.53125,
+    "overflow": 0,
+    "minEdge": 28.59375,
+    "bottomRoom": 140.34375,
+    "groups": [
+      {
+        "id": "Scobinancistrus",
+        "tier": 1,
+        "left": 37.078125,
+        "right": 272.5625,
+        "top": 139.015625,
+        "bottom": 635.421875,
+        "aligned": true
+      },
+      {
+        "id": "Hypancistrus",
+        "tier": 1,
+        "left": 296.359375,
+        "right": 576,
+        "top": 23.390625,
+        "bottom": 630.546875,
+        "aligned": false
+      },
+      {
+        "id": "Pseudacanthicus",
+        "tier": 1,
+        "left": 33.078125,
+        "right": 281.890625,
+        "top": 649.046875,
+        "bottom": 1175.640625,
+        "aligned": true
+      },
+      {
+        "id": "Hemiancistrus",
+        "tier": 1,
+        "left": 527.375,
+        "right": 819,
+        "top": 26.3125,
+        "bottom": 324.390625,
+        "aligned": false
+      },
+      {
+        "id": "Panaqolus",
+        "tier": 1,
+        "left": 520.4375,
+        "right": 792.625,
+        "top": 765.375,
+        "bottom": 1135.59375,
+        "aligned": false
+      },
+      {
+        "id": "Peckoltia",
+        "tier": 1,
+        "left": 279.578125,
+        "right": 500.875,
+        "top": 575.921875,
+        "bottom": 1116.09375,
+        "aligned": true
+      },
+      {
+        "id": "Ancistrus",
+        "tier": 1,
+        "left": 596.921875,
+        "right": 825.40625,
+        "top": 338.015625,
+        "bottom": 793.390625,
+        "aligned": true
+      },
+      {
+        "id": "Panaque",
+        "tier": 1,
+        "left": 32.8125,
+        "right": 278.953125,
+        "top": 1144.046875,
+        "bottom": 1691.625,
+        "aligned": true
+      },
+      {
+        "id": "Leporacanthicus",
+        "tier": 1,
+        "left": 318,
+        "right": 552.828125,
+        "top": 1160.25,
+        "bottom": 1615.421875,
+        "aligned": false
+      },
+      {
+        "id": "Baryancistrus",
+        "tier": 1,
+        "left": 595.3125,
+        "right": 804.625,
+        "top": 1149.21875,
+        "bottom": 1620.828125,
+        "aligned": true
+      },
+      {
+        "id": "rapids-reef",
+        "tier": 2,
+        "left": 526.375,
+        "right": 813.609375,
+        "top": 1861.71875,
+        "bottom": 2930.921875,
+        "aligned": true
+      },
+      {
+        "id": "spiny-flatheads",
+        "tier": 2,
+        "left": 117.90625,
+        "right": 392.359375,
+        "top": 2838.09375,
+        "bottom": 3243.109375,
+        "aligned": false
+      },
+      {
+        "id": "hillstream-discs",
+        "tier": 2,
+        "left": 533.5625,
+        "right": 816.015625,
+        "top": 2656.34375,
+        "bottom": 3490.015625,
+        "aligned": false
+      },
+      {
+        "id": "river-giants",
+        "tier": 2,
+        "left": 40.875,
+        "right": 516.5625,
+        "top": 1808.09375,
+        "bottom": 2991.46875,
+        "aligned": true
+      },
+      {
+        "id": "armored-relics",
+        "tier": 3,
+        "left": 139.984375,
+        "right": 437.921875,
+        "top": 3617.46875,
+        "bottom": 4160.28125,
+        "aligned": false
+      },
+      {
+        "id": "whiptails-dwarves",
+        "tier": 3,
+        "left": 471.75,
+        "right": 714.875,
+        "top": 3677.921875,
+        "bottom": 3952.5,
+        "aligned": false
+      }
+    ],
+    "canvasTop": 0,
+    "centralTop": 23.390625,
+    "rightTop": 88.25,
+    "cornerGap": 26,
+    "buttonPadding": 15,
+    "buttonFits": true,
+    "hud": {
+      "width": 691.453125,
+      "height": 48,
+      "center": 427
+    },
+    "loadingInitially": 0,
+    "loaded": 88,
+    "longTasksDuringScrollMs": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "fish": 88,
+    "marks": 16,
+    "subheadings": 0,
+    "minGap": 14.285632646320025,
+    "minWatermarkGap": 15.609375,
+    "overflow": 0,
+    "minEdge": 18.000015258789062,
+    "bottomRoom": 139.71944427490234,
+    "groups": [
+      {
+        "id": "Scobinancistrus",
+        "tier": 1,
+        "left": 17.999847412109375,
+        "right": 372.0001220703125,
+        "top": 152.499755859375,
+        "bottom": 808.7815551757812,
+        "aligned": true
+      },
+      {
+        "id": "Hypancistrus",
+        "tier": 1,
+        "left": 17.999847412109375,
+        "right": 372.0001220703125,
+        "top": 860.5003662109375,
+        "bottom": 1468.7821044921875,
+        "aligned": true
+      },
+      {
+        "id": "Pseudacanthicus",
+        "tier": 1,
+        "left": 17.999847412109375,
+        "right": 372.0001220703125,
+        "top": 1520.5008544921875,
+        "bottom": 2160.78271484375,
+        "aligned": true
+      },
+      {
+        "id": "Hemiancistrus",
+        "tier": 1,
+        "left": 21.93735122680664,
+        "right": 362.5469970703125,
+        "top": 2212.50146484375,
+        "bottom": 2681.783203125,
+        "aligned": false
+      },
+      {
+        "id": "Panaqolus",
+        "tier": 1,
+        "left": 17.999847412109375,
+        "right": 367.7501220703125,
+        "top": 2733.501953125,
+        "bottom": 3225.78369140625,
+        "aligned": false
+      },
+      {
+        "id": "Peckoltia",
+        "tier": 1,
+        "left": 17.999847412109375,
+        "right": 372.0001220703125,
+        "top": 3277.50244140625,
+        "bottom": 3892.7841796875,
+        "aligned": true
+      },
+      {
+        "id": "Ancistrus",
+        "tier": 1,
+        "left": 17.999847412109375,
+        "right": 372.0001220703125,
+        "top": 3944.5029296875,
+        "bottom": 4436.78466796875,
+        "aligned": true
+      },
+      {
+        "id": "Panaque",
+        "tier": 1,
+        "left": 17.999847412109375,
+        "right": 372.0001220703125,
+        "top": 4488.50341796875,
+        "bottom": 5034.33203125,
+        "aligned": true
+      },
+      {
+        "id": "Leporacanthicus",
+        "tier": 1,
+        "left": 18.437347412109375,
+        "right": 372.0001220703125,
+        "top": 5086.50390625,
+        "bottom": 5576.33251953125,
+        "aligned": false
+      },
+      {
+        "id": "Baryancistrus",
+        "tier": 1,
+        "left": 17.999847412109375,
+        "right": 371.8126220703125,
+        "top": 5628.50439453125,
+        "bottom": 6243.7861328125,
+        "aligned": true
+      },
+      {
+        "id": "rapids-reef",
+        "tier": 2,
+        "left": 17.999847412109375,
+        "right": 372.0001220703125,
+        "top": 6344.0048828125,
+        "bottom": 7286.28662109375,
+        "aligned": true
+      },
+      {
+        "id": "spiny-flatheads",
+        "tier": 2,
+        "left": 26.843605041503906,
+        "right": 369.3282470703125,
+        "top": 7338.005859375,
+        "bottom": 7579.380859375,
+        "aligned": false
+      },
+      {
+        "id": "hillstream-discs",
+        "tier": 2,
+        "left": 17.999847412109375,
+        "right": 372.0001220703125,
+        "top": 7631.005859375,
+        "bottom": 8284.8349609375,
+        "aligned": true
+      },
+      {
+        "id": "river-giants",
+        "tier": 2,
+        "left": 17.999847412109375,
+        "right": 372.0001220703125,
+        "top": 8337.0068359375,
+        "bottom": 10275.3837890625,
+        "aligned": true
+      },
+      {
+        "id": "armored-relics",
+        "tier": 3,
+        "left": 17.999847412109375,
+        "right": 372.0001220703125,
+        "top": 10395.0244140625,
+        "bottom": 10780.8525390625,
+        "aligned": false
+      },
+      {
+        "id": "whiptails-dwarves",
+        "tier": 3,
+        "left": 38.34361267089844,
+        "right": 372.0626220703125,
+        "top": 10853.0244140625,
+        "bottom": 11049.3056640625,
+        "aligned": false
+      }
+    ],
+    "canvasTop": 99.99971771240234,
+    "centralTop": null,
+    "rightTop": null,
+    "cornerGap": null,
+    "buttonPadding": 15,
+    "buttonFits": true,
+    "hud": {
+      "width": 366,
+      "height": 48,
+      "center": 195
+    },
+    "loadingInitially": 0,
+    "loaded": 88,
+    "longTasksDuringScrollMs": []
+  }
+]

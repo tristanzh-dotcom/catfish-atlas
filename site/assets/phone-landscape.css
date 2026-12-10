@@ -1,0 +1,164 @@
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 1023px) {
+  :root {
+    --phone-safe-top: env(safe-area-inset-top, 0px);
+    --phone-safe-right: env(safe-area-inset-right, 0px);
+    --phone-safe-bottom: env(safe-area-inset-bottom, 0px);
+    --phone-safe-left: env(safe-area-inset-left, 0px);
+    --phone-left: calc(var(--phone-safe-left) + 12px);
+    --phone-right: calc(var(--phone-safe-right) + 12px);
+    --phone-top: calc(var(--phone-safe-top) + 8px);
+    --phone-bottom: calc(var(--phone-safe-bottom) + 6px);
+    --phone-content-width: calc(100vw - var(--phone-left) - var(--phone-right));
+    --phone-content-height: calc(100dvh - var(--phone-top) - var(--phone-bottom));
+    --phone-nav-height: 48px;
+    --phone-nav-offset: calc(var(--phone-bottom) + var(--phone-nav-height) + 6px);
+  }
+
+  .hud-title {
+    top: var(--phone-top);
+    left: var(--phone-left);
+    --type-atlas-title: clamp(19px, 3.1vw, 28px);
+  }
+
+  .books-entry {
+    top: var(--phone-top);
+    right: var(--phone-right);
+    min-width: 0;
+    padding-inline: 12px;
+  }
+
+  body[data-view] .hud-genus-bar {
+    grid-template-columns: auto minmax(86px, 1fr) auto;
+    grid-template-areas: 'tiers readout actions';
+    gap: 6px;
+    width: min(100%, 560px);
+    max-width: var(--phone-content-width);
+    height: var(--phone-nav-height);
+    inset-inline: var(--phone-left) var(--phone-right);
+    margin-inline: auto;
+    bottom: var(--phone-bottom);
+    transform: none;
+    padding-inline: 6px;
+  }
+
+  body[data-view] .star-ticks { display: none; }
+  body[data-view] .tier-pills { padding-inline-end: 4px; }
+  body[data-view] .star-readout {
+    justify-content: center;
+    padding-inline: 4px;
+    border: 0;
+  }
+
+  .books-entry, #closeBooksBtn, #starReadoutBtn,
+  body[data-view] .tier-pill,
+  body[data-view] .hud-view-actions :is(.drift-button, .index-pill-btn),
+  .tray-pager button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .star-readout-caret { display: inline; }
+  body[data-view] .star-mobile-index:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    width: min(100%, 476px);
+    max-height: calc(var(--phone-content-height) - var(--phone-nav-height) - 8px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 7px;
+    border-radius: 12px;
+  }
+  .star-mobile-index button { min-height: 44px; padding: 5px; border-radius: 8px; }
+  .star-mobile-index button[aria-current="true"] {
+    color: #e2b466;
+    background: var(--accent-amber-soft);
+  }
+
+
+  .specimen-cards-layer { padding: var(--phone-top) var(--phone-right) var(--phone-bottom) var(--phone-left); }
+  .map-specimen-node { height: 64px; gap: 4px; }
+  .map-specimen-media, .map-specimen-img { height: 40px; max-height: 40px; }
+
+  .genus-tray {
+    --tray-width: min(780px, var(--phone-content-width));
+    left: var(--phone-left);
+    right: var(--phone-right);
+    margin-inline: auto;
+    bottom: var(--phone-nav-offset);
+    height: auto;
+    max-height: calc(var(--phone-content-height) - var(--phone-nav-height) - 58px);
+    translate: 0 12px;
+    overscroll-behavior: contain;
+  }
+  body.has-tray .genus-tray { translate: 0; }
+  .genus-tray-shell {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr);
+    gap: 14px;
+    padding: 12px 14px;
+  }
+  .tray-mini-card { grid-template-rows: clamp(48px, 17dvh, 80px) auto; }
+
+  body[data-view="index"] .view-index {
+    --index-hud-top: 0px;
+    --index-hud-bottom: var(--phone-nav-offset);
+  }
+  .archipelago-scroll {
+    margin-inline: var(--phone-left) var(--phone-right);
+    scroll-padding-block: 48px 12px;
+  }
+  .archipelago-stage { padding-bottom: 54px; }
+
+  .modal-backdrop { padding: var(--phone-top) var(--phone-right) var(--phone-bottom) var(--phone-left); }
+  .specimen-modal { width: min(840px, var(--phone-content-width)); }
+  .modal-close {
+    top: 4px;
+    right: 4px;
+    width: 44px;
+    height: 44px;
+  }
+  .modal-spread-scroll {
+    height: min(400px, calc(var(--phone-content-height) - 2px));
+    max-height: none;
+  }
+  .modal-grid {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 18px;
+    padding: 12px 52px 16px 16px;
+  }
+  .modal-showcase { min-height: clamp(120px, 38dvh, 178px); }
+
+  .book-reader {
+    inset: var(--phone-top) var(--phone-right) var(--phone-bottom) var(--phone-left);
+    width: min(860px, var(--phone-content-width));
+    height: var(--phone-content-height);
+  }
+  .reader-header { padding: 4px 14px; }
+  .reader-body { min-height: 0; padding: 0 14px 14px; }
+  .reader-number-table { min-width: 0; table-layout: fixed; overflow-wrap: anywhere; }
+  .reader-number-table button { min-width: 44px; min-height: 44px; }
+}
+
+/* Keep the existing portrait layout inside the insets exposed by viewport-fit. */
+@media (orientation: portrait) and (max-width: 700px) {
+  .hud-title { top: calc(16px + env(safe-area-inset-top, 0px)); }
+  .books-entry { top: calc(15px + env(safe-area-inset-top, 0px)); }
+  body[data-view] .hud-genus-bar { bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+  body[data-view="index"] .view-index {
+    padding-top: calc(var(--index-hud-top) + env(safe-area-inset-top, 0px));
+    padding-bottom: calc(var(--index-hud-bottom) + env(safe-area-inset-bottom, 0px));
+  }
+  .modal-backdrop {
+    padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px);
+  }
+  .modal-spread-scroll {
+    max-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 18px);
+  }
+  .book-reader {
+    inset-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px);
+    max-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 20px);
+  }
+}
