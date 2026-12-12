@@ -1,8 +1,8 @@
 # 88 鱼星图验收
 
-2026-12-06 · `8769-starmap-88-r1` · [本机 INDEX](http://127.0.0.1:8769/#index)
+2026-12-06 · `8769-starmap-88-r1` · [本机 INDEX](http://127.0.0.1:8765/catfish-atlas/#index)
 
-在 8769 实际发布地址运行 `node verification/starmap-88-r1/check.cjs`。脚本使用本机已有的 Playwright 与 Chrome Headless Shell，并将截图保存在同一目录。
+三馆预览服务启动后，从仓库根目录运行 `node verification/starmap-88-r1/check.cjs`。脚本使用本机已有的 Playwright 与 Chrome Headless Shell，并将截图保存在同一目录。
 
 | 视口 | 加载标本 / 水印 | 最小鱼卡净距 | 最小鱼卡到水印净距 | 横向溢出 | 末鱼下方余量 | 滚动长任务 |
 | --- | --- | --- | --- | --- | --- | --- |

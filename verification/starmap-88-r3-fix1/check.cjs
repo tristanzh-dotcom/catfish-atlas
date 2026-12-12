@@ -3,7 +3,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE ||
   '/Users/tristanzh/agent/agent12-fishtank-3Dtwin/node_modules/playwright');
 const executablePath = process.env.PUPPETEER_EXECUTABLE_PATH ||
   '/Users/tristanzh/.cache/puppeteer/chrome-headless-shell/mac_arm-148.0.7778.167/chrome-headless-shell-mac-arm64/chrome-headless-shell';
-const root = process.argv[2] || 'http://127.0.0.1:8769/';
+const root = process.argv[2] || 'http://127.0.0.1:8765/catfish-atlas/';
 
 async function open(browser, width, height, fragment = '') {
   const page = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce' });

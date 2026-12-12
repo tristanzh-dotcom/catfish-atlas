@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const { chromium } = require('/Users/tristanzh/agent/agent12-fishtank-3Dtwin/node_modules/playwright');
-const root = process.argv[2] || 'http://127.0.0.1:8769/';
+const root = process.argv[2] || 'http://127.0.0.1:8765/catfish-atlas/';
 const evidence = __dirname;
 (async () => {
   const browser = await chromium.launch({ executablePath: '/Users/tristanzh/.cache/puppeteer/chrome-headless-shell/mac_arm-148.0.7778.167/chrome-headless-shell-mac-arm64/chrome-headless-shell',
@@ -167,7 +167,7 @@ const evidence = __dirname;
       await page.waitForTimeout(345);
       assert.ok(await sample.evaluate(el => el.classList.contains('is-target')));
       if (width === 1440) {
-        const catalog = await page.evaluate(async () => (await fetch('/data/catfish.json')).json());
+        const catalog = await page.evaluate(async () => (await fetch('data/catfish.json')).json());
         for (const code of ['L090','L001','L187b','Hypostomus luteus','L095','LDA25']) {
           const record = catalog.species.find(fish => fish.code.toLowerCase() === code.toLowerCase() || fish.scientificName === code);
           await page.locator('[data-arch-id="' + record.id + '"]').click();
