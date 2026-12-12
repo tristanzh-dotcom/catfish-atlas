@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-ver="8769-names-20261209">
+<html lang="zh-CN" data-ver="20261212-p3">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0b0c0e" />
+  <meta name="theme-color" content="#080f12" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="异形鱼图鉴" />
   <link rel="manifest" href="atlas.webmanifest?v=trio" />
@@ -11,13 +11,13 @@
   <title>LORICARIIDAE · 南美异形鱼流域图鉴 | Museum Digital Atlas</title>
   <link rel="preconnect" href="https://tz-mykkai-site.oss-cn-hangzhou.aliyuncs.com" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="https://tz-mykkai-site.oss-cn-hangzhou.aliyuncs.com/catfish-atlas/v2/assets/fonts/NotoSansSC-core.woff2" crossorigin />
-  <link rel="preload" as="fetch" href="data/catfish.json?v=8769-names-20261209" crossorigin />
-  <link rel="preload" as="fetch" href="data/basin-rivers.json?v=8769-names-20261209" crossorigin />
+  <link rel="preload" as="fetch" href="data/catfish.json?v=20261212-p3" crossorigin />
+  <link rel="preload" as="fetch" href="data/basin-rivers.json?v=20261212-p3" crossorigin />
   <link rel="stylesheet" href="assets/styles.19460d93.css?v=8769-starmap-88-r3-perf1" />
-  <link rel="stylesheet" href="assets/three-tier.css?v=8769-20261209-r4" />
-  <link rel="stylesheet" href="assets/phone-landscape.css?v=2" />
-  <link rel="modulepreload" href="assets/atlas-runtime.js?v=8769-20261209-r2" />
-  <link rel="modulepreload" href="assets/drift.js?v=8769-phone-landscape-1" />
+  <link rel="stylesheet" href="assets/three-tier.css?v=20261212-p3" />
+  <link rel="stylesheet" href="assets/phone-landscape.css?v=20261212-p3" />
+  <link rel="modulepreload" href="assets/atlas-runtime.js?v=20261212-p3" />
+  <link rel="modulepreload" href="assets/drift.js?v=20261212-p3" />
 </head>
 <body data-view="map" data-genus="ALL" data-tier="1">
   <!-- Continuous Dark Museum Exhibition Canvas -->
@@ -142,8 +142,8 @@
       </div>
       <div class="star-mobile-index" id="starMobileIndex" role="group" aria-label="当前层级展组" hidden></div>
       <div class="hud-view-actions">
-        <button type="button" class="hud-pill-outline drift-button" id="refreshDriftBtn" aria-controls="specimenCardsLayer" aria-label="换一批巡礼标本" disabled>✦ 巡礼</button>
-        <button type="button" class="index-pill-btn" id="openIndexBtn" aria-controls="viewIndex">INDEX<span class="star-view-label"> / 星图</span></button>
+        <button type="button" class="hud-pill-outline drift-button" id="refreshDriftBtn" aria-controls="specimenCardsLayer" aria-label="换一批巡礼标本" disabled>巡礼</button>
+        <button type="button" class="index-pill-btn" id="openIndexBtn" aria-controls="viewIndex">星图</button>
       </div>
     </nav>
 
@@ -161,17 +161,17 @@
                   <div class="modal-showcase-spotlight"></div>
                   <div class="modal-showcase-img" id="modalFishImg"></div>
                 </div>
-                <section class="modal-peers-block" id="modalPeersBlock"></section>
               </div>
               <div class="modal-archive">
                 <div class="modal-masthead">
                   <header class="modal-taxo-head" id="modalTaxoHead"></header>
                   <div class="modal-origin-strip" id="modalOriginStrip"></div>
                 </div>
-                <section class="modal-care-block" id="modalCareBlock" aria-label="饲养参数"></section>
+                <section class="modal-care-block" id="modalCareBlock" aria-label="栖息与饲养"></section>
                 <section class="modal-notes-block" id="modalNotesBlock"></section>
-                <footer class="modal-sources" id="modalSources"></footer>
               </div>
+              <section class="modal-peers-block" id="modalPeersBlock"></section>
+              <footer class="modal-sources" id="modalSources"></footer>
             </div>
           </div>
         </div>
@@ -188,6 +188,6 @@
 
   </div>
 
-  <script type="module" src="assets/app.phase1.js?v=8769-20261209-r2"></script>
+  <script type="module" src="assets/app.phase1.js?v=20261212-p3"></script>
 </body>
 </html>

@@ -74,17 +74,25 @@
   }
   .star-mobile-index button { min-height: 44px; padding: 5px; border-radius: 8px; }
   .star-mobile-index button[aria-current="true"] {
-    color: #e2b466;
+    color: var(--accent-amber);
     background: var(--accent-amber-soft);
   }
 
 
   .specimen-cards-layer { padding: var(--phone-top) var(--phone-right) var(--phone-bottom) var(--phone-left); }
-  .map-specimen-node { height: 64px; gap: 4px; }
-  .map-specimen-media, .map-specimen-img { height: 40px; max-height: 40px; }
+  .map-specimen-node { --fish-height: 46px; gap: 3px; }
+  .map-specimen-title { font-size: 11px; }
+  .portal-switch {
+    left: var(--phone-left);
+    bottom: var(--phone-bottom);
+    padding: 4px;
+  }
+  .portal-fish-stage { width: 76px; height: 32px; }
+  .arch-fish-latin { font-size: 11px; }
+  .arch-fish-label { font-size: 12px; }
 
   .genus-tray {
-    --tray-width: min(780px, var(--phone-content-width));
+    --tray-width: min(690px, var(--phone-content-width));
     left: var(--phone-left);
     right: var(--phone-right);
     margin-inline: auto;
@@ -96,11 +104,17 @@
   }
   body.has-tray .genus-tray { translate: 0; }
   .genus-tray-shell {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
     gap: 14px;
-    padding: 12px 14px;
+    padding: 8px 14px 4px;
   }
-  .tray-mini-card { grid-template-rows: clamp(48px, 17dvh, 80px) auto; }
+  .tray-mini-card { grid-template-rows: minmax(29px, max-content) clamp(44px, 13dvh, 62px) auto; }
+  .tray-mini-head, .tray-mini-latin { font-size: 12px; }
+  .tray-pager:not([hidden]) { margin-top: 0; }
+  .tray-info { padding-right: 10px; border-bottom: 0; }
+  .tray-desc { font-size: 12px; line-height: 1.55; }
+  .tray-tags { display: none; }
+  .tray-genus-en, .tray-genus-zh { font-size: 13px; }
 
   body[data-view="index"] .view-index {
     --index-hud-top: 0px;
@@ -113,7 +127,10 @@
   .archipelago-stage { padding-bottom: 54px; }
 
   .modal-backdrop { padding: var(--phone-top) var(--phone-right) var(--phone-bottom) var(--phone-left); }
-  .specimen-modal { width: min(840px, var(--phone-content-width)); }
+  .specimen-modal {
+    width: min(940px, var(--phone-content-width));
+    height: min(440px, var(--phone-content-height));
+  }
   .modal-close {
     top: 4px;
     right: 4px;
@@ -121,15 +138,22 @@
     height: 44px;
   }
   .modal-spread-scroll {
-    height: min(400px, calc(var(--phone-content-height) - 2px));
+    height: 100%;
     max-height: none;
   }
   .modal-grid {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    display: grid;
+    grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
     gap: 18px;
     padding: 12px 52px 16px 16px;
   }
-  .modal-showcase { min-height: clamp(120px, 38dvh, 178px); }
+  .modal-showcase { height: clamp(120px, 48dvh, 214px); min-height: 0; }
+  .modal-masthead { grid-template-columns: minmax(0, 1fr) minmax(0, 28%); gap: 10px; }
+  .modal-origin-strip { grid-template-columns: 1fr; gap: 4px; }
+  .modal-taxo-head { text-align: left; }
+  .modal-title-zh { font-size: 21px; }
+  .modal-notes-list li, .modal-care-block p { font-size: 13px; }
+  .peers-grid { --peer-max-width: 110px; --peer-columns: 2; }
 
   .book-reader {
     inset: var(--phone-top) var(--phone-right) var(--phone-bottom) var(--phone-left);
@@ -144,6 +168,14 @@
 
 /* Keep the existing portrait layout inside the insets exposed by viewport-fit. */
 @media (orientation: portrait) and (max-width: 700px) {
+  /* Enlarge the shared projection, so the relief, SVG and origin pins stay aligned. */
+  .basin-stage {
+    flex: none;
+    width: min(157vw, 82dvh);
+    height: auto;
+    aspect-ratio: 1376 / 768;
+  }
+  .river-label { font-size: 16px; }
   .hud-title { top: calc(16px + env(safe-area-inset-top, 0px)); }
   .books-entry { top: calc(15px + env(safe-area-inset-top, 0px)); }
   body[data-view] .hud-genus-bar { bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
@@ -161,4 +193,21 @@
     inset-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px);
     max-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 20px);
   }
+}
+
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 740px) {
+  .portal-switch { bottom: var(--phone-nav-offset); }
+  .tray-desc { display: none; }
+  .tray-tags { display: flex; }
+  .modal-grid { gap: 14px; padding: 18px 38px 18px 14px; }
+  .modal-masthead { grid-template-columns: 1fr; }
+  .modal-origin-strip { grid-template-columns: 32% minmax(0,1fr); }
+}
+
+@media (orientation: portrait) and (max-width: 700px) and (max-height: 750px) {
+  .map-specimen-node { --fish-height: 40px; gap: 3px; }
+  .map-specimen-title { font-size: 11px; }
+  .map-specimen-latin { font-size: 10px; }
+  .portal-switch { bottom: calc(72px + env(safe-area-inset-bottom, 0px)); min-height: 38px; justify-content: center; }
+  .portal-fish-stage, .exhibition-micro { display: none; }
 }

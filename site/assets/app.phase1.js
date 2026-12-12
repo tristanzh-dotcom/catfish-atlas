@@ -1,10 +1,10 @@
 import {
   MAP_FRAME, CORE_RIVERS, RIVER_LABELS, FEATURED_REACHES, project, riverCurve,
-  createBasinCamera, resolveSpecimenCare, displayScientificName, preloadDetailArt,
+  createBasinCamera, resolveSpecimenCare, displayScientificName, scheduleDetailArtPreload, cancelDetailArtPreload,
   createFishImage, startHoverSwim, leaveHoverSwim, stopHoverSwim, liveSourceRect,
   cancelFishFlight, flyFishToDetail, mountDetailSwim, stopDetailSwim, layoutIndex, createBookReader, reducedMotion,
-} from './atlas-runtime.js?v=8769-20261209-r2';
-import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=8769-phone-landscape-1';
+} from './atlas-runtime.js?v=20261212-p3';
+import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=20261212-p3';
 
 (() => {
   const compactViewport = matchMedia('(max-width: 700px)');
@@ -31,7 +31,8 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=8769-
       trayPage: 0,
       trayPageSize: 0,
       archHoveredId: null,
-      activeIndexGroup: null,
+      activeIndexGroup: null, // Explicit selection from the group picker.
+      indexPreviewGroup: null,
       indexFocusSource: null,
       indexVisibleGroup: null,
       indexJumpTier: null,
@@ -45,7 +46,6 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=8769-
     indexResizeTimer,
     trayHoverTimer,
     traySwapTimer,
-    modalSwapTimer,
     trayRevision = 0,
     graphics = {
       cards: new Map(),
@@ -81,7 +81,7 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=8769-
       starMobileIndex: document.getElementById("starMobileIndex"),
       modalBackdrop: document.getElementById("specimenModalBackdrop"),
       modalCard: document.getElementById("specimenModal"),
-      modalGrid: document.getElementById("modalGrid"),
+      modalArchive: document.querySelector(".modal-archive"),
       modalCloseBtn: document.getElementById("modalCloseBtn"),
       modalFishImg: document.getElementById("modalFishImg"),
       modalOriginStrip: document.getElementById("modalOriginStrip"),
@@ -145,7 +145,9 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=8769-
       fish.genusZh ??= genus?.nameZh || fish.genus;
       fish.sources ??= [];
       fish.care = resolveSpecimenCare(fish, careProfile);
-      fish.scientificName = displayScientificName(fish);
+      const label = displayScientificName(fish);
+      fish.fullScientificName = fish.scientificName && fish.scientificName !== fish.genus ? fish.scientificName : label;
+      fish.scientificName = label;
       fish.nameZh = fish.nameZh.replaceAll('异形', '');
       fish.displayCode = /^L(?:DA)?\d+[a-z]?$/i.test(fish.code) ? fish.code : '';
       state.speciesById.set(fish.id, fish);
@@ -184,7 +186,7 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=8769-
     requestAnimationFrame(() => elements.body.classList.add('is-ready'));
     if (startOnIndex) switchView('index');
     window.addEventListener('hashchange', () => switchView(location.hash === '#index' ? 'index' : 'map'));
-    document.fonts?.ready.then(positionMapExhibits);
+    document.fonts?.ready.then(scheduleMapLayout);
   }
 
   function renderTierPills() {
@@ -273,7 +275,7 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=8769-
   }
 
   function currentIndexGroup() {
-    return state.groupsById.get(state.activeIndexGroup)
+    return state.groupsById.get(state.indexPreviewGroup || state.activeIndexGroup)
       || state.data.groups.find(group => group.tier === state.indexJumpTier)
       || state.groupsById.get(state.indexVisibleGroup)
       || state.data.groups[0];
@@ -362,7 +364,9 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=8769-
   function navigateIndex(groupId, tier = null) {
     const nextGroup = groupId && groupId !== state.activeIndexGroup ? groupId : null;
     state.activeIndexGroup = nextGroup;
-    state.indexFocusSource = nextGroup ? 'scrubber' : null;
+    state.indexPreviewGroup = null;
+    state.indexFocusSource = null;
+    stopHoverSwim();
     state.indexJumpTier = tier;
     state.archHoveredId = null;
     closeStarMenu(true);
@@ -593,12 +597,13 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=8769-
     function enter() {
       if (state.driftChanging) return;
       clearMapHover();
-      preloadDetailArt(fish);
+      scheduleDetailArtPreload(fish);
       startHoverSwim(image(), fish);
       state.mapHoveredId = fish.id;
       updateMapHighlights();
     }
     function leave() {
+      cancelDetailArtPreload();
       leaveHoverSwim(image());
       if (state.mapHoveredId !== fish.id || state.hoveredPin) return;
       clearMapHover();
@@ -613,7 +618,7 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=8769-
   }
 
   function mountDrift() {
-    const mobile = compactViewport.matches;
+    const mobile = usesGroupPicker();
     const fishList = selectDrift(state.data.species, state.drift, { mobile });
     state.drift = fishList;
     state.driftMobile = mobile;
@@ -632,7 +637,7 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=8769-
   }
 
   function syncDriftViewport() {
-    if (!state.driftChanging && state.driftMobile !== compactViewport.matches) {
+    if (!state.driftChanging && state.driftMobile !== usesGroupPicker()) {
       clearMapHover();
       stopHoverSwim();
       mountDrift();
@@ -650,6 +655,7 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=8769-
     }
     if (firstBatch) return;
     state.driftChanging = true;
+    cancelDetailArtPreload();
     clearMapHover();
     stopHoverSwim();
     updateMapHighlights();
@@ -663,7 +669,7 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=8769-
     }
     mountDrift();
     if (animated) {
-      await new Promise(resolve => setTimeout(resolve, 320 + (state.drift.length - 1) * 20));
+      await new Promise(resolve => setTimeout(resolve, 380 + (state.drift.length - 1) * 20));
       elements.cardsLayer.classList.remove('is-entering');
     }
     state.driftChanging = false;
@@ -678,6 +684,15 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=8769-
     elements.refreshDriftBtn.hidden = false;
     elements.refreshDriftBtn.disabled = state.driftChanging;
     elements.cardsLayer.inert = !onMap || browsingGroup || state.driftChanging;
+  }
+
+  let mapLayoutFrame = 0;
+  function scheduleMapLayout() {
+    if (mapLayoutFrame || state.activeView !== 'map') return;
+    mapLayoutFrame = requestAnimationFrame(() => {
+      mapLayoutFrame = 0;
+      positionMapExhibits();
+    });
   }
 
   function positionMapExhibits() {
@@ -703,25 +718,39 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=8769-
       const viewH = elements.viewMap.clientHeight || innerHeight;
       const mapLeft = (viewW - elements.stage.clientWidth) / 2;
       const mapTop = (viewH - elements.stage.clientHeight) / 2;
-      const nodeWidth = compactViewport.matches ? 96 : viewW < 1024 ? 104 : 126;
-      const nodeHeight = viewW < 1024 ? 94 : 110;
+      const short = phoneLandscapeViewport.matches;
+      const small = compactViewport.matches && viewH <= 750;
+      const nodeWidth = short ? 120 : compactViewport.matches
+        ? Math.min(152, Math.floor(viewW * (small ? .32 : .41)))
+        : viewW < 1024 ? 138 : 164;
+      // Measure wrapped names before reserving space. Media has a fixed height.
+      for (const node of graphics.cards.values()) {
+        node.hidden = false;
+        node.style.width = nodeWidth + 'px';
+      }
+      const nodeHeight = Math.max(short || small ? 78 : 112, ...[...graphics.cards.values()].map(node => node.offsetHeight));
       let contentInsets;
       if (phoneLandscapeViewport.matches) {
         const cardLayerStyle = getComputedStyle(elements.cardsLayer);
         contentInsets = {
-          left: parseFloat(cardLayerStyle.paddingLeft),
-          right: parseFloat(cardLayerStyle.paddingRight),
-          top: parseFloat(cardLayerStyle.paddingTop),
-          bottom: parseFloat(cardLayerStyle.paddingBottom),
+          left: parseFloat(cardLayerStyle.paddingLeft) || 0,
+          right: parseFloat(cardLayerStyle.paddingRight) || 0,
+          top: parseFloat(cardLayerStyle.paddingTop) || 0,
+          bottom: parseFloat(cardLayerStyle.paddingBottom) || 0,
         };
       }
       const safeZones = [
         document.querySelector('.hud-title'),
         document.getElementById('openBooksBtn'),
         elements.genusBar,
-        elements.mapHud,
-        ...elements.riverLabelsLayer.querySelectorAll('.river-label.is-core'),
+        document.getElementById('pufferfishPortal'),
       ].filter(Boolean).map(el => el.getBoundingClientRect());
+      // Use resting coordinates even while the camera is returning from a group.
+      for (const label of elements.riverLabelsLayer.querySelectorAll('.river-label.is-core')) {
+        const r = label.getBBox();
+        safeZones.push({ left: mapLeft + r.x * scale, top: mapTop + r.y * scale,
+          right: mapLeft + (r.x + r.width) * scale, bottom: mapTop + (r.y + r.height) * scale });
+      }
       const items = state.drift.map(fish => {
         const pt = graphics.pins.get(fish.id)?.markers[0]?.position
           || (fish.map?.pin ? { x: fish.map.pin[0], y: fish.map.pin[1] } : { x: MAP_WIDTH / 2, y: MAP_HEIGHT / 2 });
@@ -729,6 +758,9 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=8769-
       });
       const placed = layoutMapExhibits(items, { viewportWidth: viewW, viewportHeight: viewH, safeZones, nodeWidth, nodeHeight, contentInsets });
       const placedMap = new Map(placed.map(p => [p.id, p]));
+      const featured = state.drift.filter(fish => placedMap.get(fish.id)?.visible)
+        .sort((a, b) => (b.care.adultSize?.[1] || 0) - (a.care.adultSize?.[1] || 0))
+        .slice(0, usesGroupPicker() ? 1 : 2);
       for (const fish of state.drift) {
         const node = graphics.cards.get(fish.id);
         const pos = placedMap.get(fish.id);
@@ -736,7 +768,7 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=8769-
           node.hidden = !pos.visible;
           node.style.left = `${pos.x.toFixed(1)}px`;
           node.style.top = `${pos.y.toFixed(1)}px`;
-          node.style.width = `${nodeWidth}px`;
+          node.classList.toggle("is-featured", featured.includes(fish));
           if (pos.visible) {
             const media = node.querySelector('.map-specimen-media');
             if (!media.firstElementChild) media.append(createFishImage(fish, 'map-specimen-img', { priority: 'high' }));
@@ -810,6 +842,7 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=8769-
   }
 
   function trayPageSize() {
+    if (phoneLandscapeViewport.matches) return 2;
     return innerWidth >= 1040 ? 6 : innerWidth >= 600 ? 3 : 2;
   }
   function renderTray(e, s, u, c) {
@@ -898,11 +931,11 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=8769-
   function createTrayCard(e, s = 0, u = 0) {
     let c = document.createElement("button");
     c.type = "button", c.className = "tray-mini-card is-entering", c.dataset.trayId = e.id, c.style.setProperty("--card-delay", `${s * 28}ms`), u && c.style.setProperty("--slide-x", `${u * 14}px`), c.innerHTML = `
+      <span class="tray-origin">${originLabel(e) || "产地未记录"}</span>
       <span class="tray-mini-media"></span>
       <span class="tray-caption">
         <span class="tray-mini-head"><span class="tray-mini-code">${escapeHtml(e.displayCode)}</span><span class="tray-mini-zh">${escapeHtml(e.nameZh)}</span></span>
-        <span class="tray-mini-latin">${escapeHtml(e.scientificName)}</span>
-        <span class="tray-origin">${originLabel(e) || "产地未记录"}</span>
+        <span class="tray-mini-latin" lang="la">${escapeHtml(e.scientificName)}</span>
       </span>`;
     let p = createFishImage(e, "tray-image");
     c.querySelector(".tray-mini-media").append(p);
@@ -914,26 +947,27 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=8769-
       v ? trayHoverTimer = setTimeout(d, v) : d();
     }
     return c.addEventListener("pointerenter", () => {
-      preloadDetailArt(e), startHoverSwim(p, e), m(e.id);
+      scheduleDetailArtPreload(e), startHoverSwim(p, e), m(e.id);
     }), c.addEventListener("pointerleave", () => {
-      leaveHoverSwim(p), m(c.matches(":focus-visible") ? e.id : null);
+      cancelDetailArtPreload(), leaveHoverSwim(p), m(c.matches(":focus-visible") ? e.id : null);
     }), c.addEventListener("focus", () => {
-      restoringFocus || !c.matches(":focus-visible") || (preloadDetailArt(e), startHoverSwim(p, e), m(e.id, 0));
+      restoringFocus || !c.matches(":focus-visible") || (scheduleDetailArtPreload(e), startHoverSwim(p, e), m(e.id, 0));
     }), c.addEventListener("blur", () => {
-      leaveHoverSwim(p), m(c.matches(":hover") ? e.id : null);
+      cancelDetailArtPreload(), leaveHoverSwim(p), m(c.matches(":hover") ? e.id : null);
     }), c.addEventListener("click", () => openSpecimen(e.id, p)), c;
   }
   function closeTray() {
-    clearTimeout(trayHoverTimer), clearTimeout(traySwapTimer), stopHoverSwim(), trayRevision += 1, elements.genusTrayContent.classList.remove("is-swapping"), state.trayHoveredId = null, elements.body.classList.remove("has-tray"), elements.genusTray.inert = !0, elements.genusTray.setAttribute("aria-hidden", "true");
+    cancelDetailArtPreload(), clearTimeout(trayHoverTimer), clearTimeout(traySwapTimer), stopHoverSwim(), trayRevision += 1, elements.genusTrayContent.classList.remove("is-swapping"), state.trayHoveredId = null, elements.body.classList.remove("has-tray"), elements.genusTray.inert = !0, elements.genusTray.setAttribute("aria-hidden", "true");
   }
   function renderIndex() {
     const artwork = new IntersectionObserver(entries => {
-      for (const { target, isIntersecting } of entries) {
+      for (const { target, isIntersecting, boundingClientRect, rootBounds } of entries) {
         if (!isIntersecting) continue;
         artwork.unobserve(target);
-        target.append(createFishImage(state.speciesById.get(target.closest('.arch-fish').dataset.archId)));
+        const visible = !rootBounds || (boundingClientRect.bottom >= rootBounds.top && boundingClientRect.top <= rootBounds.bottom);
+        target.append(createFishImage(state.speciesById.get(target.closest('.arch-fish').dataset.archId), 'arch-fish-img', { priority: visible ? 'high' : 'low' }));
       }
-    }, { root: elements.archScroll, rootMargin: '480px 0px' });
+    }, { root: elements.archScroll, rootMargin: '120px 0px 240px 0px' });
 
     const field = document.createElement('div');
     field.className = 'arch-field';
@@ -984,15 +1018,16 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=8769-
 
     const image = () => media.querySelector('.arch-fish-img');
     function enter(source) {
-      preloadDetailArt(fish);
+      scheduleDetailArtPreload(fish);
       startHoverSwim(image(), fish);
       state.archHoveredId = fish.id;
-      state.activeIndexGroup = fish.groupId;
+      state.indexPreviewGroup = fish.groupId;
       state.indexFocusSource = source;
       updateIndexResonance();
       updateStarNavigation();
     }
     function leave() {
+      cancelDetailArtPreload();
       if (state.archHoveredId !== fish.id) return;
       leaveHoverSwim(image());
       if (state.indexFocusSource === 'keyboard') clearIndexFocus();
@@ -1001,8 +1036,9 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=8769-
         updateIndexResonance();
       }
     }
-    card.addEventListener('pointerenter', event => {
-      if (event.pointerType !== 'touch') enter('pointer');
+    // Scrolling under a stationary mouse can dispatch pointerenter on a new fish.
+    card.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'touch' && state.archHoveredId !== fish.id) enter('pointer');
     });
     card.addEventListener('pointerleave', () => {
       if (state.indexFocusSource === 'pointer') leave();
@@ -1018,8 +1054,9 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=8769-
   }
 
   function clearIndexFocus() {
+    cancelDetailArtPreload();
     state.archHoveredId = null;
-    state.activeIndexGroup = null;
+    state.indexPreviewGroup = null;
     state.indexFocusSource = null;
     updateIndexResonance();
     updateStarNavigation();
@@ -1027,7 +1064,7 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=8769-
 
   function updateIndexResonance() {
     const hovered = state.speciesById.get(state.archHoveredId);
-    const resonantGroup = hovered?.groupId || state.activeIndexGroup;
+    const resonantGroup = state.indexPreviewGroup || state.activeIndexGroup;
     for (const watermark of elements.archStage.querySelectorAll('.arch-watermark')) {
       const sameGroup = watermark.dataset.wmGenus === resonantGroup;
       watermark.classList.toggle('is-resonant', sameGroup);
@@ -1063,6 +1100,7 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=8769-
 
   function switchView(view, restoreSelection = true) {
     if (state.activeView === view) return;
+    cancelDetailArtPreload();
     stopHoverSwim();
     clearMapHover();
     state.archHoveredId = null;
@@ -1071,9 +1109,7 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=8769-
     if (view === 'index' && !location.hash) history.replaceState(null, '', '#index');
     else if (view === 'map' && location.hash === '#index') history.replaceState(null, '', location.pathname + location.search);
     const showingIndex = view === 'index';
-    elements.openIndexBtn.innerHTML = showingIndex
-      ? 'MAP<span class="star-view-label"> / 流域</span>'
-      : 'INDEX<span class="star-view-label"> / 星图</span>';
+    elements.openIndexBtn.textContent = showingIndex ? '流域' : '星图';
     elements.starReadoutBtn.disabled = !usesGroupPicker();
     elements.openIndexBtn.setAttribute('aria-controls', showingIndex ? 'viewMap' : 'viewIndex');
     elements.viewMap.inert = showingIndex;
@@ -1100,10 +1136,8 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=8769-
       updateIndexResonance();
     } else {
       state.indexJumpTier = null;
-      if (state.indexFocusSource !== 'scrubber') {
-        state.activeIndexGroup = null;
-        state.indexFocusSource = null;
-      }
+      state.indexPreviewGroup = null;
+      state.indexFocusSource = null;
       closeStarMenu();
       paintTierPills(state.selectedTier);
       syncDriftViewport();
@@ -1126,17 +1160,13 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=8769-
     const switching = !!state.activeSpecimenId;
     const sourceRect = switching ? null : liveSourceRect(source);
     const flight = sourceRect && sourceRect.width > 12 && !reducedMotion();
-    clearTimeout(modalSwapTimer);
+    cancelDetailArtPreload();
     cancelFishFlight();
     stopHoverSwim();
     clearMapHover();
     state.trayHoveredId = null;
-    state.archHoveredId = null;
     state.activeSpecimenId = id;
-    if (state.activeView === 'index') {
-      if (state.indexFocusSource === 'keyboard') clearIndexFocus();
-      else updateIndexResonance();
-    }
+    if (state.activeView === 'index') clearIndexFocus();
 
     function renderDetail() {
       elements.modalFishImg.classList.remove('is-flight-hidden');
@@ -1147,16 +1177,17 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=8769-
 
     if (switching) {
       const focusWithinPeers = elements.modalPeersBlock.contains(document.activeElement);
-      if (reducedMotion()) {
-        renderDetail();
-        updateModalOverflow();
-      } else {
-        elements.modalGrid.classList.add('is-switching');
-        modalSwapTimer = setTimeout(() => {
-          renderDetail();
-          updateModalOverflow();
-          elements.modalGrid.classList.remove('is-switching');
-        }, 200);
+      renderDetail();
+      updateModalOverflow();
+      // Keep the selected thumbnail visible until its WebGL texture has loaded.
+      if (source?.naturalWidth && elements.modalFishImg.querySelector('canvas')) {
+        const preview = source.cloneNode();
+        preview.className = 'detail-preview';
+        preview.alt = '';
+        elements.modalFishImg.append(preview);
+      }
+      if (!reducedMotion()) {
+        elements.modalArchive.animate([{ opacity: .65 }, { opacity: 1 }], { duration: 380, easing: 'ease-out' });
       }
       if (focusWithinPeers) {
         elements.modalCloseBtn.focus({ preventScroll: true });
@@ -1166,7 +1197,6 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=8769-
       state.modalBackground = [...elements.modalBackdrop.parentElement.children].filter(node =>
         !node.inert && node !== elements.modalBackdrop && node.id !== 'bookReader');
       for (const node of state.modalBackground) node.inert = true;
-      elements.modalGrid.classList.remove('is-switching');
       const swim = renderDetail();
       elements.body.classList.add('has-modal');
       elements.modalBackdrop.inert = false;
@@ -1189,7 +1219,6 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=8769-
       updateModalOverflow();
     }
     updateMapHighlights();
-    if (state.activeView === 'index') updateIndexResonance();
   }
 
   let restoringFocus = false;
@@ -1203,12 +1232,11 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=8769-
 
   function closeSpecimen() {
     if (!state.activeSpecimenId) return;
-    clearTimeout(modalSwapTimer);
+    cancelDetailArtPreload();
     cancelFishFlight();
     stopHoverSwim();
     stopDetailSwim();
     elements.modalFishImg.classList.remove('is-flight-hidden');
-    elements.modalGrid.classList.remove('is-switching');
     state.activeSpecimenId = null;
     elements.body.classList.remove('has-modal');
     elements.modalBackdrop.classList.remove('is-open');
@@ -1222,39 +1250,26 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=8769-
     if (state.activeView === 'map') updateMapHighlights();
   }
 
-  function renderCare(e, s) {
-    let u = ([l, v], d = 0) => l === v ? l.toFixed(d) : `${l.toFixed(d)}–${v.toFixed(d)}`,
-      c = (l, v, d = "", L = 0, k = "") => `<div class="m-gauge"><span class="m-gauge-label">${l}</span>
-        <strong class="m-gauge-val">${v ? `${escapeHtml(k)}${u(v, L)}${d ? ` <small>${d}</small>` : ""}` : "—"}</strong></div>`,
-      {
-        carnivore: p,
-        herbivore: m
-      } = e.dietRatio || {};
+  function renderCare(care, qualifier, diet) {
+    const range = (values, unit, digits = 0) => {
+      if (!values) return '未记录';
+      const [low, high] = values.map(value => value.toFixed(digits));
+      return (low === high ? low : low + '–' + high) + unit;
+    };
+    const size = range(care.adultSize, ' cm');
+    const tank = range(care.minTankLength, care.minTankPlus ? ' cm+' : ' cm');
+    const flow = [care.flowDescription, care.flowLevel && `水流强度 ${care.flowLevel}/4`].filter(Boolean);
+    const { carnivore, herbivore } = care.dietRatio || {};
+    const feeding = [diet?.split('·')[0].trim()];
+    if (carnivore != null && herbivore != null) {
+      feeding.push(`蛋白 ${carnivore}% / 素食 ${herbivore}%`);
+    }
     elements.modalCareBlock.innerHTML = `
-      <div class="modal-care-heading">
-        <h3 class="modal-block-title">饲养参数</h3>
-        ${e.inherited.length ? '<span class="modal-care-reference">属级参考范围 · 细分数据完善中</span>' : ""}
-      </div>
-      <div class="modal-care-facts">
-        ${c(s ? "成体全长" : "成体体长", e.adultSize, "cm", 0, s)}
-        ${c("建议缸长", e.minTankLength, e.minTankPlus ? "cm+" : "cm")}
-        ${c("温度", e.tempRange, "\xB0C")}
-        ${c("pH 值", e.phRange, "", 1)}
-      </div>
-      <div class="modal-care-scales">
-        <div class="m-gauge"><span class="m-gauge-label">水流强度</span>
-          <span class="m-gauge-detail">${e.flowLevel ? `${e.flowLevel}/4 · ${escapeHtml(e.flowDescription)}` : "—"}</span>
-          <span class="m-flow-segments" aria-hidden="true">
-            ${Array.from({
-      length: 4
-    }, (l, v) => `<i class="${v < e.flowLevel ? "is-on" : ""}" style="--seg-delay:${v * 45}ms"></i>`).join("")}
-          </span>
-        </div>
-        <div class="m-gauge"><span class="m-gauge-label">食性构成${e.inherited.includes("dietRatio") ? " · 配饵示意" : ""}</span>
-          <span class="m-gauge-detail">${p == null ? "—" : `蛋白 ${p}% / 素食 ${m}%`}</span>
-          <span class="m-track" aria-hidden="true"><i style="--bar-pct:${p ?? 0}%"></i></span>
-        </div>
-      </div>`;
+      <h3 class="modal-block-title">栖息与饲养</h3>
+      <p>${qualifier ? '成体全长' : '成体体长'} <span>${escapeHtml(qualifier || '')}${size}</span>，建议缸长 <span>${tank}</span>。</p>
+      <p>水温 <span>${range(care.tempRange, ' °C')}</span>，<span>pH ${range(care.phRange, '', 1)}</span>。${flow.length ? escapeHtml(flow.join('，')) + '。' : ''}</p>
+      <p>食性　${escapeHtml(feeding.filter(Boolean).join(' · ') || '未记录')}</p>
+      ${care.inherited.length ? '<small>部分参数采用属级参考范围。</small>' : ''}`;
   }
   function renderOriginInset(e) {
     let s = Array.from(elements.riversLayer.querySelectorAll('.river-system > path[visibility="hidden"]')),
@@ -1291,9 +1306,9 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=8769-
   }
   function renderSpecimen(e) {
     let s = mountDetailSwim(elements.modalFishImg, e);
-    renderCare(e.care, e.adultSizeQualifier), elements.modalTaxoHead.innerHTML = `
+    renderCare(e.care, e.adultSizeQualifier, e.diet), elements.modalTaxoHead.innerHTML = `
       <h2 class="modal-title-zh" id="modalTitle">${e.displayCode ? `<span class="modal-lcode">${escapeHtml(e.displayCode)}</span> ` : ""}${escapeHtml(e.nameZh)}</h2>
-      <div class="modal-subtitle"><span class="modal-latin-line" lang="la">${escapeHtml(e.scientificName)}</span></div>
+      <div class="modal-subtitle"><span class="modal-latin-line" lang="la">${escapeHtml(e.fullScientificName)}</span></div>
       ${e.alternateCodes?.length ? `<p class="specimen-identification-note">并用编号 ${escapeHtml(e.alternateCodes.join("／"))}</p>` : ""}
       ${e.taxonomyNote ? `<p class="specimen-identification-note">${escapeHtml(e.taxonomyNote)}</p>` : ""}
     `, elements.modalOriginStrip.innerHTML = `
@@ -1312,8 +1327,7 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=8769-
       substrateAndDecor: c
     } = e.care;
     elements.modalNotesBlock.innerHTML = `
-      <h3 class="modal-block-title">策展人饲养笔记</h3>
-      ${state.activeView === 'index' && e.diet ? `<p class="modal-diet">${escapeHtml(e.diet)}</p>` : ''}
+      <h3 class="modal-block-title">饲养笔记</h3>
       <ul class="modal-notes-list">${u.map(l => `<li>${escapeHtml(l)}</li>`).join("")}</ul>
       <dl class="modal-habitat">
         <div><dt>底沙</dt><dd>${escapeHtml(c.substrate)}</dd></div>
@@ -1323,6 +1337,8 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=8769-
     const singleGenus = group?.kind === 'genus' && group.memberGenera.length === 1;
     const peerTitle = singleGenus ? '同属物种' : group?.kind === 'genus' ? '同组标本' : '同群标本';
     const peerGroup = group?.nameZh || '';
+    const existingPeers = new Map([...elements.modalPeersBlock.querySelectorAll('[data-peer-id]')]
+      .map(button => [button.dataset.peerId, button]));
     let p = (state.speciesByGroup.get(e.groupId) || []).filter(l => l.id !== e.id);
     elements.modalPeersBlock.hidden = !p.length, elements.modalPeersBlock.innerHTML = `
       <h3 class="modal-block-title">${peerTitle} <span>${escapeHtml(peerGroup)}</span></h3>
@@ -1332,16 +1348,22 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=8769-
           <span class="peer-thumb-label"><b>${escapeHtml(l.displayCode)}</b> ${escapeHtml(l.nameZh)}<span class="peer-thumb-latin" lang="la">${escapeHtml(l.scientificName)}</span></span>
         </button>`).join("")}</div>`;
     for (let [l, v] of Array.from(elements.modalPeersBlock.querySelectorAll("[data-peer-id]")).entries()) {
-      let d = p[l],
-        L = createFishImage(d, "peer-image");
+      const d = p[l];
+      const existing = existingPeers.get(d.id);
+      if (existing) {
+        v.replaceWith(existing);
+        continue;
+      }
+      const L = createFishImage(d, "peer-image");
       v.querySelector(".peer-media").append(L), v.addEventListener("pointerenter", () => {
-        preloadDetailArt(d), startHoverSwim(L, d);
-      }), v.addEventListener("pointerleave", () => leaveHoverSwim(L)), v.addEventListener("click", () => openSpecimen(v.dataset.peerId, L));
+        scheduleDetailArtPreload(d), startHoverSwim(L, d);
+      }), v.addEventListener("pointerleave", () => {
+        cancelDetailArtPreload(), leaveHoverSwim(L);
+      }), v.addEventListener("click", () => openSpecimen(v.dataset.peerId, L));
     }
     let m = e.sources.map(l => `<span>${escapeHtml(l.name)}</span>`);
-    return e.bookPage && m.unshift(`<span>《异形全记录 3》P.${String(e.bookPage).padStart(2, "0")}</span>`), elements.modalSources.hidden = !m.length && !e.care.inherited.length, elements.modalSources.innerHTML = `<h3 class="modal-block-title">参考与溯源</h3>
-      <div class="detail-sources">${m.join("")}</div>
-      ${e.care.inherited.length ? "<p>部分饲养参数及配饵比例为属级入门参考。</p>" : ""}`, s;
+    return e.bookPage && m.unshift(`<span>《异形全记录 3》P.${String(e.bookPage).padStart(2, "0")}</span>`), elements.modalSources.hidden = !m.length, elements.modalSources.innerHTML = `<h3 class="modal-block-title">参考与溯源</h3>
+      <div class="detail-sources">${m.join("")}</div>`, s;
   }
   function updateModalOverflow() {
     let e = elements.modalScroll;
@@ -1366,25 +1388,8 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=8769-
     elements.starReadoutBtn.addEventListener('click', toggleStarMenu);
     elements.archStage.addEventListener('pointermove', event => {
       if (state.activeView !== 'index' || state.activeSpecimenId || event.pointerType === 'touch') return;
-      const card = event.target.closest('.arch-fish');
-      if (card) {
-        if (state.activeIndexGroup !== card.dataset.archGroupId || state.indexFocusSource !== 'pointer') {
-          state.activeIndexGroup = card.dataset.archGroupId;
-          state.indexFocusSource = 'pointer';
-          updateIndexResonance();
-          updateStarNavigation();
-        }
-        return;
-      }
-      if (!state.activeIndexGroup || state.indexFocusSource !== 'pointer') return;
-      if (isInsideGroupEnvelope(state.activeIndexGroup, event.clientX, event.clientY)) {
-        if (state.archHoveredId) {
-          state.archHoveredId = null;
-          updateIndexResonance();
-        }
-        return;
-      }
-      clearIndexFocus();
+      if (state.indexFocusSource !== 'pointer' || event.target.closest('.arch-fish')) return;
+      if (!isInsideGroupEnvelope(state.indexPreviewGroup, event.clientX, event.clientY)) clearIndexFocus();
     });
     elements.archScroll.addEventListener('pointerleave', event => {
       if (state.activeView !== 'index' || event.pointerType === 'touch') return;
@@ -1398,6 +1403,10 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=8769-
       if (indexScrollFrame) return;
       indexScrollFrame = requestAnimationFrame(() => {
         indexScrollFrame = 0;
+        if (state.indexFocusSource === 'pointer') {
+          stopHoverSwim();
+          clearIndexFocus();
+        }
         trackIndexScroll();
       });
     }, { passive: true });
@@ -1408,7 +1417,7 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=8769-
       updateStarNavigation();
     });
     elements.modalScroll.addEventListener('scroll', updateModalOverflow, { passive: true });
-    const mapResize = new ResizeObserver(positionMapExhibits);
+    const mapResize = new ResizeObserver(scheduleMapLayout);
     mapResize.observe(elements.stage);
     mapResize.observe(elements.cardsLayer);
     mapResize.observe(document.querySelector(".hud-title"));
@@ -1419,7 +1428,7 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=8769-
         indexResizeTimer = setTimeout(layoutStarMap, 100);
       } else {
         syncDriftViewport();
-        positionMapExhibits();
+        scheduleMapLayout();
         if (!elements.genusTray.inert && state.trayPageSize !== trayPageSize()) {
           const firstId = elements.genusTrayContent.querySelector('[data-tray-id]')?.dataset.trayId;
           openTray(state.selectedGroup, firstId);
@@ -1449,67 +1458,25 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=8769-
     });
   }
 
-  async function initPufferfishPortal() {
+  function initPufferfishPortal() {
     const imgEl = document.getElementById('portalFishImg');
     if (!imgEl) return;
 
+    // Copied from ../pufferfish-atlas/assets/fish/thumb/ for standalone deployment.
     const pool = [
-      '../pufferfish-atlas/assets/fish/thumb/puf-0001.webp',
-      '../pufferfish-atlas/assets/fish/thumb/puf-0002.webp',
-      '../pufferfish-atlas/assets/fish/thumb/puf-0003.webp',
-      '../pufferfish-atlas/assets/fish/thumb/puf-0013.webp',
-      '../pufferfish-atlas/assets/fish/thumb/puf-0015.webp',
-      '../pufferfish-atlas/assets/fish/thumb/puf-0017.webp',
+      'assets/portal/puf-0001.webp',
+      'assets/portal/puf-0002.webp',
+      'assets/portal/puf-0003.webp',
+      'assets/portal/puf-0013.webp',
+      'assets/portal/puf-0015.webp',
+      'assets/portal/puf-0017.webp',
     ];
 
-    const HOLD_MS = 5500;
-    const FADE_MS = 1800;
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    const pickNext = exclude => {
-      if (pool.length <= 1) return pool[0];
-      const candidates = pool.filter(u => u !== exclude);
-      return candidates[Math.floor(Math.random() * candidates.length)];
-    };
-
-    const preload = url => new Promise(resolve => {
-      const probe = new Image();
-      probe.onload = () => resolve(true);
-      probe.onerror = () => resolve(false);
-      probe.src = url;
-    });
-
-    let currentUrl = pickNext(null);
-    await preload(currentUrl);
-    imgEl.src = currentUrl;
-    imgEl.classList.add('is-visible');
-
-    if (reducedMotion || pool.length <= 1) return;
-
-    const scheduleNext = () => {
-      window.setTimeout(async () => {
-        const nextUrl = pickNext(currentUrl);
-        const ready = await preload(nextUrl);
-        if (!ready) {
-          scheduleNext();
-          return;
-        }
-        imgEl.classList.remove('is-visible');
-        window.setTimeout(() => {
-          currentUrl = nextUrl;
-          imgEl.src = currentUrl;
-          requestAnimationFrame(() => {
-            imgEl.classList.add('is-visible');
-            scheduleNext();
-          });
-        }, FADE_MS);
-      }, HOLD_MS);
-    };
-
-    scheduleNext();
+    imgEl.addEventListener('load', () => imgEl.classList.add('is-visible'), { once: true });
+    imgEl.src = pool[Math.floor(Math.random() * pool.length)];
   }
 
-  initPufferfishPortal().catch(err => console.warn('Pufferfish portal init skipped:', err));
+  initPufferfishPortal();
 
   initialize().catch(e => {
     console.error(e);

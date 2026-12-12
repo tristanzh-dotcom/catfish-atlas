@@ -1,4 +1,4 @@
-const MOBILE_TIERS = [[1, 5], [2, 2], [3, 1]];
+const MOBILE_TIERS = [[1, 2], [2, 1], [3, 1]];
 
 function shuffle(items, random) {
   for (let index = items.length - 1; index > 0; index--) {
@@ -14,7 +14,7 @@ function basinKey(fish) {
 
 export function selectDrift(species, previous = [], options = {}, random = Math.random) {
   const mobile = Boolean(options.mobile);
-  const targetCount = mobile ? 8 : 16;
+  const targetCount = mobile ? 4 : 12;
   const eligible = species.filter(fish => fish.driftEligible && fish.map?.pin);
   const previousIds = new Set(previous.map(fish => fish.id));
   const byGroup = new Map();
@@ -41,10 +41,10 @@ export function selectDrift(species, previous = [], options = {}, random = Math.
         basins.add(basinKey(chosen));
       }
     }
-    return selected;
+    return selected.slice(0, targetCount);
   }
 
-  // Mobile: 8 picks across tiers and groups.
+  // Mobile: 4 picks across tiers and groups.
   const selectedGroups = new Set();
   const candidates = shuffle([...eligible], random);
   for (const [tier, quota] of MOBILE_TIERS) {
@@ -70,115 +70,56 @@ export function selectDrift(species, previous = [], options = {}, random = Math.
   return selected;
 }
 
-// Deterministic basin-gravity + blue-noise repulsion layout for frameless map nodes.
-export function layoutMapExhibits(items, { viewportWidth, viewportHeight, safeZones = [], nodeWidth = 128, nodeHeight = 84, contentInsets = {} }) {
-  const minX = contentInsets.left ?? 14;
-  const minY = contentInsets.top ?? 14;
-  const maxX = Math.max(minX, viewportWidth - (contentInsets.right ?? 14) - nodeWidth);
-  const maxY = Math.max(minY, viewportHeight - (contentInsets.bottom ?? 14) - nodeHeight);
-  const cx = viewportWidth / 2;
-  const cy = viewportHeight / 2;
-  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-
-  const placed = items.map((item, idx) => {
-    const dx = item.anchorX - cx;
-    const dy = item.anchorY - cy;
-    const len = Math.hypot(dx, dy) || 1;
-    const angle = Math.atan2(dy, dx) + ((idx % 3) - 1) * 0.48;
-    const spread = Math.min(130, Math.max(54, len * 0.22));
-    return {
-      id: item.id,
-      anchorX: item.anchorX,
-      anchorY: item.anchorY,
-      x: clamp(item.anchorX + Math.cos(angle) * spread - nodeWidth / 2, minX, maxX),
-      y: clamp(item.anchorY + Math.sin(angle) * spread - nodeHeight / 2, minY, maxY),
-    };
-  });
-
-  const gapX = nodeWidth + 18;
-  const gapY = nodeHeight + 20;
-
-  for (let iter = 0; iter < 70; iter++) {
-    // 1. Node-to-node box repulsion
-    for (let i = 0; i < placed.length; i++) {
-      for (let j = i + 1; j < placed.length; j++) {
-        const a = placed[i];
-        const b = placed[j];
-        const dx = (a.x + nodeWidth / 2) - (b.x + nodeWidth / 2);
-        const dy = (a.y + nodeHeight / 2) - (b.y + nodeHeight / 2);
-        const ox = gapX - Math.abs(dx);
-        const oy = gapY - Math.abs(dy);
-        if (ox > 0 && oy > 0) {
-          if (ox < oy) {
-            const push = ox * 0.52 * (dx >= 0 ? 1 : -1);
-            a.x += push;
-            b.x -= push;
-          } else {
-            const push = oy * 0.52 * (dy >= 0 ? 1 : -1);
-            a.y += push;
-            b.y -= push;
-          }
-        }
+// Keep a continuous opening over the Amazon. The guides describe a loose arc;
+// the actual specimen positions follow the basin anchors and avoid the HUD.
+export function layoutMapExhibits(items, {
+  viewportWidth: width, viewportHeight: height, safeZones = [],
+  nodeWidth, nodeHeight, contentInsets = {},
+}) {
+  const portrait = width <= 700 && height > width;
+  const short = height <= 500;
+  const guides = portrait
+    ? [[.25,.25], [.74,.30], [.69,.76], [.28,.69]]
+    : short
+      ? [[.18,.42], [.80,.31], [.29,.74], [.72,.68]]
+      : [[.21,.30], [.81,.25], [.13,.59], [.90,.52], [.37,.14],
+         [.63,.12], [.34,.74], [.72,.72], [.53,.81], [.88,.78],
+         [.12,.80], [.49,.08]];
+  const limit = portrait || short ? 4 : Math.min(12, Math.max(6, Math.round(width * height / 92000)));
+  const left = contentInsets.left ?? 14;
+  const top = contentInsets.top ?? 14;
+  const right = width - (contentInsets.right ?? 14) - nodeWidth;
+  const bottom = height - (contentInsets.bottom ?? 14) - nodeHeight;
+  const blocked = [...safeZones, {
+    left: width * .37, right: width * .62, top: height * .37, bottom: height * .55,
+  }];
+  const placed = [];
+  const available = items.slice();
+  for (const [gx, gy] of guides.slice(0, limit)) {
+    if (!available.length) break;
+    const cx = width * gx, cy = height * gy;
+    available.sort((a,b) => Math.hypot(a.anchorX - cx, a.anchorY - cy)
+      - Math.hypot(b.anchorX - cx, b.anchorY - cy));
+    const fish = available[0];
+    const targetX = cx + (fish.anchorX - cx) * .08 - nodeWidth / 2;
+    const targetY = cy + (fish.anchorY - cy) * .08 - nodeHeight / 2;
+    let best = null;
+    for (let y = top; y <= bottom; y += 12) {
+      for (let x = left; x <= right; x += 12) {
+        const distance = (x - targetX) ** 2 + (y - targetY) ** 2;
+        if (best && distance >= best.distance) continue;
+        if (blocked.some(r => x < r.right + 9 && x + nodeWidth > r.left - 9
+          && y < r.bottom + 9 && y + nodeHeight > r.top - 9)) continue;
+        best = { x, y, distance };
       }
     }
-
-    // 2. Safe-zone repulsion (HUD title, L-number button, bottom nav, SA locator)
-    for (const p of placed) {
-      for (const z of safeZones) {
-        const ax = p.x + nodeWidth / 2;
-        const ay = p.y + nodeHeight / 2;
-        const zx = (z.left + z.right) / 2;
-        const zy = (z.top + z.bottom) / 2;
-        const halfW = nodeWidth / 2 + (z.right - z.left) / 2 + 10;
-        const halfH = nodeHeight / 2 + (z.bottom - z.top) / 2 + 10;
-        const dx = ax - zx;
-        const dy = ay - zy;
-        const ox = halfW - Math.abs(dx);
-        const oy = halfH - Math.abs(dy);
-        if (ox > 0 && oy > 0) {
-          if (ox < oy) p.x += (dx >= 0 ? ox : -ox) * 0.85;
-          else p.y += (dy >= 0 ? oy : -oy) * 0.85;
-        }
-      }
-
-      // 3. Gentle basin-anchor gravity during early passes only; final passes settle pure repulsion
-      if (iter < 55) {
-        const targetX = p.anchorX - nodeWidth / 2;
-        const targetY = p.anchorY - nodeHeight / 2;
-        p.x += (targetX - p.x) * 0.02;
-        p.y += (targetY - p.y) * 0.02;
-      }
-
-      // 4. Clamp to viewport
-      p.x = clamp(p.x, minX, maxX);
-      p.y = clamp(p.y, minY, maxY);
-    }
+    if (!best) break;
+    const { x, y } = best;
+    available.shift();
+    placed.push({ id: fish.id, x, y, visible: true });
+    blocked.push({ left: x - 6, top: y - 6, right: x + nodeWidth + 6, bottom: y + nodeHeight + 6 });
   }
-
-  // Strict post-layout invariant: never allow overlap; cull excess nodes on smaller viewports.
-  const maxVisible = Math.min(placed.length, Math.max(4, Math.floor((viewportWidth * viewportHeight) / 56000)));
-  const minClearX = nodeWidth + 14;
-  const minClearY = nodeHeight + 14;
-  const accepted = [];
-
-  for (const p of placed) {
-    if (accepted.length >= maxVisible) {
-      p.visible = false;
-      continue;
-    }
-    const hitsSafe = safeZones.some(z =>
-      p.x < z.right + 8 && p.x + nodeWidth > z.left - 8 &&
-      p.y < z.bottom + 8 && p.y + nodeHeight > z.top - 8
-    );
-    const hitsNode = accepted.some(o =>
-      Math.abs((p.x + nodeWidth / 2) - (o.x + nodeWidth / 2)) < minClearX &&
-      Math.abs((p.y + nodeHeight / 2) - (o.y + nodeHeight / 2)) < minClearY
-    );
-    p.visible = !hitsSafe && !hitsNode;
-    if (p.visible) accepted.push(p);
-  }
-
-  return placed;
+  return placed.concat(available.map(({ id }) => ({ id, visible: false, x: 0, y: 0 })));
 }
 
 // Separate coincident markers in screen space while retaining their source
