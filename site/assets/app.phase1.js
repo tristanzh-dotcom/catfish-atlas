@@ -18,7 +18,7 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=20261
       speciesByGroup: new Map(),
       groupsById: new Map(),
       activeView: "map",
-      selectedTier: 1,
+      selectedTier: null,
       selectedGroup: "ALL",
       drift: [],
       driftMobile: null,
@@ -212,19 +212,22 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=20261
       button.innerHTML = `<span lang="la">${escapeHtml(tier.code)}</span><span class="tier-pill-label"> ${escapeHtml(tier.labelZh)}</span>`;
       button.setAttribute('aria-label', `${tier.code} ${tier.labelZh}`);
       button.addEventListener('click', () => {
+        const nextTier = state.selectedTier === tier.id ? null : tier.id;
+        setTier(nextTier);
         if (state.activeView === 'index') {
-          navigateIndex(null, tier.id);
+          navigateIndex(null, nextTier);
           return;
         }
-        if (state.selectedTier !== tier.id) setTier(tier.id);
         selectGroup('ALL');
-        const cluster = elements.starTicks?.querySelector(`.star-tick-tier[data-star-tier="${tier.id}"]`);
-        if (cluster) {
-          cluster.classList.remove('is-guided');
-          void cluster.offsetWidth;
-          cluster.classList.add('is-guided');
-          clearTimeout(cluster._guideTimer);
-          cluster._guideTimer = setTimeout(() => cluster.classList.remove('is-guided'), 1100);
+        if (nextTier != null) {
+          const cluster = elements.starTicks?.querySelector(`.star-tick-tier[data-star-tier="${nextTier}"]`);
+          if (cluster) {
+            cluster.classList.remove('is-guided');
+            void cluster.offsetWidth;
+            cluster.classList.add('is-guided');
+            clearTimeout(cluster._guideTimer);
+            cluster._guideTimer = setTimeout(() => cluster.classList.remove('is-guided'), 1100);
+          }
         }
       });
       elements.tierPillList.append(button);
@@ -234,7 +237,8 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=20261
   function setTier(tier) {
     state.selectedTier = tier;
     state.selectedGroup = 'ALL';
-    elements.body.dataset.tier = tier;
+    if (tier == null) delete elements.body.dataset.tier;
+    else elements.body.dataset.tier = tier;
     paintTierPills(tier);
   }
 
@@ -324,7 +328,7 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=20261
     }
     const current = currentIndexGroup();
     elements.starReadoutText.textContent = starReadout(current);
-    paintTierPills(current.tier);
+    paintTierPills(state.selectedTier || (state.activeIndexGroup ? current.tier : null));
     for (const tick of elements.starTicks.querySelectorAll('.star-tick')) {
       const id = tick.dataset.starGroup;
       tick.setAttribute('aria-current', String(id === current.id));
@@ -842,6 +846,7 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=20261
 
   function updateMapHighlights() {
     const selectedGroup = state.activeView === 'map' && state.selectedGroup !== 'ALL' ? state.selectedGroup : null;
+    const tierFilter = state.activeView === 'map' && !selectedGroup ? state.selectedTier : null;
     const groupFish = state.speciesByGroup.get(selectedGroup) || [];
     const groupRivers = new Set(groupFish.flatMap(fish => fish.origin.riverIds));
     const trayFish = state.speciesById.get(state.trayHoveredId);
@@ -853,17 +858,20 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=20261
       card.classList.toggle('is-highlighted', card.dataset.trayId === trayFish?.id);
     }
     for (const [id, card] of graphics.cards) {
+      const fish = state.speciesById.get(id);
+      const inTier = tierFilter == null || state.groupsById.get(fish.groupId)?.tier === tierFilter;
       card.classList.toggle('is-active', id === activeFish?.id);
-      card.classList.toggle('is-dimmed', !!activeFish && id !== activeFish.id);
+      card.classList.toggle('is-dimmed', (!!activeFish && id !== activeFish.id) || (!activeFish && !inTier));
     }
     for (const [id, line] of graphics.leaders) line.classList.toggle('is-active', id === activeFish?.id);
     for (const [id, { pin }] of graphics.pins) {
       const fish = state.speciesById.get(id);
       const withinGroup = fish.groupId === selectedGroup;
+      const inTier = tierFilter == null || state.groupsById.get(fish.groupId)?.tier === tierFilter;
       pin.style.display = !selectedGroup || withinGroup ? '' : 'none';
       pin.classList.toggle('is-drift-pin', graphics.cards.has(id) && !graphics.cards.get(id).hidden);
       pin.classList.toggle('is-active', activeFish ? id === activeFish.id : withinGroup);
-      pin.classList.toggle('is-dimmed', !!activeFish && id !== activeFish.id);
+      pin.classList.toggle('is-dimmed', (!!activeFish && id !== activeFish.id) || (!activeFish && !selectedGroup && !inTier));
     }
     for (const [id, river] of graphics.rivers) {
       river.classList.toggle('is-active', litRivers.has(id));
@@ -1100,16 +1108,19 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=20261
   function updateIndexResonance() {
     const hovered = state.speciesById.get(state.archHoveredId);
     const resonantGroup = state.indexPreviewGroup || state.activeIndexGroup;
+    const tierFilter = !resonantGroup ? state.selectedTier : null;
     for (const watermark of elements.archStage.querySelectorAll('.arch-watermark')) {
       const sameGroup = watermark.dataset.wmGenus === resonantGroup;
+      const inTier = tierFilter == null || state.groupsById.get(watermark.dataset.wmGenus)?.tier === tierFilter;
       watermark.classList.toggle('is-resonant', sameGroup);
-      watermark.classList.toggle('is-dimmed', !!resonantGroup && !sameGroup);
+      watermark.classList.toggle('is-dimmed', (!!resonantGroup && !sameGroup) || (!resonantGroup && !inTier));
     }
     for (const card of elements.archStage.querySelectorAll('.arch-fish')) {
       const sameGroup = card.dataset.archGroupId === resonantGroup;
+      const inTier = tierFilter == null || state.groupsById.get(card.dataset.archGroupId)?.tier === tierFilter;
       card.classList.toggle('is-target', sameGroup && card.dataset.archId === hovered?.id);
       card.classList.toggle('is-peer', sameGroup);
-      card.classList.toggle('is-dimmed', !!resonantGroup && !sameGroup);
+      card.classList.toggle('is-dimmed', (!!resonantGroup && !sameGroup) || (!resonantGroup && !inTier));
     }
   }
 
