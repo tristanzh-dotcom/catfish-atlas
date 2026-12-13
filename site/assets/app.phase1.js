@@ -174,6 +174,7 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=20261
     renderStarTicks();
     renderPins();
     const startOnIndex = location.hash === '#index';
+    const initialSpeciesId = location.hash.startsWith('#species=') ? decodeURIComponent(location.hash.slice(9)) : null;
     if (!startOnIndex) mountDrift();
     bindEvents();
     elements.viewIndex.inert = true;
@@ -183,9 +184,21 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=20261
       restoreFocusAfterEscape: restoreFocus,
       booksUrl: `data/books.json${version}`,
     });
+    initReaderSearch();
     requestAnimationFrame(() => elements.body.classList.add('is-ready'));
     if (startOnIndex) switchView('index');
-    window.addEventListener('hashchange', () => switchView(location.hash === '#index' ? 'index' : 'map'));
+    if (initialSpeciesId && state.speciesById.has(initialSpeciesId)) {
+      requestAnimationFrame(() => openSpecimen(initialSpeciesId, { focusWithinPeers: true }));
+    }
+    window.addEventListener('hashchange', () => {
+      if (location.hash.startsWith('#species=')) {
+        const sid = decodeURIComponent(location.hash.slice(9));
+        if (state.speciesById.has(sid) && state.activeSpecimenId !== sid) openSpecimen(sid, { focusWithinPeers: true });
+        return;
+      }
+      if (state.activeSpecimenId) closeSpecimen();
+      switchView(location.hash === '#index' ? 'index' : 'map');
+    });
     document.fonts?.ready.then(scheduleMapLayout);
   }
 
@@ -205,6 +218,14 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=20261
         }
         if (state.selectedTier !== tier.id) setTier(tier.id);
         selectGroup('ALL');
+        const cluster = elements.starTicks?.querySelector(`.star-tick-tier[data-star-tier="${tier.id}"]`);
+        if (cluster) {
+          cluster.classList.remove('is-guided');
+          void cluster.offsetWidth;
+          cluster.classList.add('is-guided');
+          clearTimeout(cluster._guideTimer);
+          cluster._guideTimer = setTimeout(() => cluster.classList.remove('is-guided'), 1100);
+        }
       });
       elements.tierPillList.append(button);
     }
@@ -268,6 +289,14 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=20261
           if (state.activeView === 'index') navigateIndex(group.id);
           else selectGroup(state.selectedGroup === group.id ? 'ALL' : group.id);
         });
+        const previewReadout = () => {
+          if (elements.starReadoutText) elements.starReadoutText.textContent = tick.dataset.readout;
+        };
+        const restoreReadout = () => updateStarNavigation();
+        tick.addEventListener('pointerenter', previewReadout);
+        tick.addEventListener('focus', previewReadout);
+        tick.addEventListener('pointerleave', restoreReadout);
+        tick.addEventListener('blur', restoreReadout);
         cluster.append(tick);
       }
       elements.starTicks.append(cluster);
@@ -554,6 +583,9 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=20261
     elements.pinTooltip.textContent = [fish.displayCode, fish.nameZh, river?.nameEn || fish.origin.basinTag].filter(Boolean).join(' · ');
     elements.pinTooltip.hidden = false;
     positionPinTooltip();
+    if (location.hash !== `#species=${encodeURIComponent(id)}`) {
+      history.replaceState(null, '', `#species=${encodeURIComponent(id)}`);
+    }
     updateMapHighlights();
   }
 
@@ -571,6 +603,9 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=20261
   function hidePin(fishId) {
     if (state.hoveredPin?.fish.id !== fishId) return;
     clearMapHover();
+    if (location.hash !== `#species=${encodeURIComponent(id)}`) {
+      history.replaceState(null, '', `#species=${encodeURIComponent(id)}`);
+    }
     updateMapHighlights();
   }
 
@@ -743,10 +778,10 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=20261
         document.querySelector('.hud-title'),
         document.getElementById('openBooksBtn'),
         elements.genusBar,
-        document.getElementById('pufferfishPortal'),
+        document.querySelector('.portal-switch-group'),
       ].filter(Boolean).map(el => el.getBoundingClientRect());
       // Use resting coordinates even while the camera is returning from a group.
-      for (const label of elements.riverLabelsLayer.querySelectorAll('.river-label.is-core')) {
+      for (const label of elements.riverLabelsLayer.closest('svg')?.querySelectorAll('.river-label.is-core, .ocean-label') ?? elements.riverLabelsLayer.querySelectorAll('.river-label.is-core')) {
         const r = label.getBBox();
         safeZones.push({ left: mapLeft + r.x * scale, top: mapTop + r.y * scale,
           right: mapLeft + (r.x + r.width) * scale, bottom: mapTop + (r.y + r.height) * scale });
@@ -1218,6 +1253,9 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=20261
       elements.modalCloseBtn.focus({ preventScroll: true });
       updateModalOverflow();
     }
+    if (location.hash !== `#species=${encodeURIComponent(id)}`) {
+      history.replaceState(null, '', `#species=${encodeURIComponent(id)}`);
+    }
     updateMapHighlights();
   }
 
@@ -1247,7 +1285,52 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=20261
     restoringFocus = true;
     restoreFocus(state.originFocus);
     restoringFocus = false;
+    const targetHash = state.activeView === 'index' ? '#index' : location.pathname + location.search;
+    if (location.hash.startsWith('#species=')) history.replaceState(null, '', targetHash);
     if (state.activeView === 'map') updateMapHighlights();
+  }
+
+  function initReaderSearch() {
+    const input = document.getElementById('readerSearchInput');
+    const results = document.getElementById('readerSearchResults');
+    const dialog = document.getElementById('bookReader');
+    const closeBtn = document.getElementById('closeBooksBtn');
+    if (!input || !results || !dialog) return;
+
+    const filterReader = () => {
+      const q = input.value.trim().toLowerCase();
+      document.querySelectorAll('#readerBody .reader-table tbody tr').forEach(row => {
+        row.hidden = Boolean(q) && !row.textContent.toLowerCase().includes(q);
+      });
+      if (!q) {
+        results.hidden = true;
+        results.replaceChildren();
+        return;
+      }
+      const matches = state.data.species.filter(sp =>
+        [sp.displayCode, sp.code, ...(sp.alternateCodes || []), sp.nameZh, sp.scientificName, sp.nameEn]
+          .filter(Boolean)
+          .some(v => v.toLowerCase().includes(q))
+      ).slice(0, 10);
+      results.replaceChildren(...matches.map(sp => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'reader-search-chip';
+        chip.textContent = `${sp.displayCode} · ${sp.nameZh}`;
+        chip.addEventListener('click', () => {
+          closeBtn?.click();
+          openSpecimen(sp.id, { focusWithinPeers: true });
+        });
+        return chip;
+      }));
+      results.hidden = matches.length === 0;
+    };
+
+    input.addEventListener('input', filterReader);
+    dialog.addEventListener('close', () => {
+      input.value = '';
+      filterReader();
+    });
   }
 
   function renderCare(care, qualifier, diet) {

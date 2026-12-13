@@ -779,6 +779,11 @@ body.has-tray .portal-switch-group {
   pointer-events: none;
   transition-delay: 0s, .32s;
 }
+body.has-tray .specimen-card,
+body.has-tray .leader-line {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
 .portal-switch {
   display: inline-flex;
   flex-direction: column;
@@ -823,12 +828,12 @@ body.has-tray .portal-switch-group {
   object-fit: contain;
   opacity: 0;
   transition: opacity .48s ease, filter .4s ease, transform .55s var(--ease-poised);
-  filter: saturate(.48) brightness(.73);
+  filter: saturate(.85) drop-shadow(0 6px 12px rgba(0, 0, 0, 0.72));
 }
-.portal-fish-img.is-visible { opacity: .78; }
+.portal-fish-img.is-visible { opacity: .85; }
 .portal-switch:is(:hover, :focus-visible) .portal-fish-img.is-visible {
   opacity: 1;
-  filter: none;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.8));
   transform: translate(-3px, -2px) rotate(-1.4deg);
 }
 
@@ -868,4 +873,56 @@ body.has-tray .portal-switch-group {
     transition: none !important;
     transform: none !important;
   }
+}
+
+/* Star-tick tier guide pulse */
+@keyframes starTickGuide {
+  0%, 100% { background: currentColor; transform: scaleY(1); }
+  50% { background: var(--accent-amber-bright); transform: translateY(-2px) scaleY(1.3); }
+}
+.star-tick-tier.is-guided .star-tick::before {
+  animation: starTickGuide 520ms ease-in-out 2;
+}
+
+/* L-number reader lightweight search bar */
+.reader-search-bar {
+  padding: 0 24px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+#readerSearchInput {
+  width: 100%;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--border-hairline);
+  border-radius: 999px;
+  background: rgba(16, 20, 24, 0.85);
+  color: var(--text-primary);
+  font: 400 13px/1 var(--font-display);
+  outline: none;
+  transition: border-color 180ms ease;
+}
+#readerSearchInput:focus {
+  border-color: var(--accent-amber);
+}
+.reader-search-results {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.reader-search-chip {
+  padding: 4px 10px;
+  border: 1px solid var(--border-hairline);
+  border-radius: 999px;
+  background: rgba(226, 180, 102, 0.1);
+  color: var(--accent-amber-bright);
+  font: 400 12px/1.3 var(--font-display);
+  cursor: pointer;
+}
+.reader-search-chip:hover {
+  background: rgba(226, 180, 102, 0.22);
+  border-color: var(--accent-amber);
+}
+@media (max-width: 700px) {
+  .reader-search-bar { padding-inline: 12px; }
 }
