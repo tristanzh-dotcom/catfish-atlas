@@ -1459,21 +1459,28 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=20261
   }
 
   function initPufferfishPortal() {
-    const imgEl = document.getElementById('portalFishImg');
-    if (!imgEl) return;
+    const bindPortal = (elId, pool) => {
+      const imgEl = document.getElementById(elId);
+      if (!imgEl) return;
+      imgEl.addEventListener('load', () => imgEl.classList.add('is-visible'), { once: true });
+      imgEl.src = pool[Math.floor(Math.random() * pool.length)];
+    };
 
-    // Copied from ../pufferfish-atlas/assets/fish/thumb/ for standalone deployment.
-    const pool = [
+    bindPortal('portalFishImg', [
       'assets/portal/puf-0001.webp',
       'assets/portal/puf-0002.webp',
       'assets/portal/puf-0003.webp',
       'assets/portal/puf-0013.webp',
       'assets/portal/puf-0015.webp',
       'assets/portal/puf-0017.webp',
-    ];
-
-    imgEl.addEventListener('load', () => imgEl.classList.add('is-visible'), { once: true });
-    imgEl.src = pool[Math.floor(Math.random() * pool.length)];
+    ]);
+    bindPortal('portalChannidaeImg', [
+      'assets/portal/cha-0002.webp',
+      'assets/portal/cha-0003.webp',
+      'assets/portal/cha-0004.webp',
+      'assets/portal/cha-0005.webp',
+      'assets/portal/cha-0035.webp',
+    ]);
   }
 
   initPufferfishPortal();

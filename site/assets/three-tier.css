@@ -763,11 +763,23 @@ body[data-view] .hud-view-actions .index-pill-btn { width: auto; height: 32px; p
 /* ========================================================================
    BOTTOM-LEFT CROSS-ATLAS PORTAL (PUFFERFISH ATLAS)
    ======================================================================== */
-.portal-switch {
+.portal-switch-group {
   position: fixed;
-  left: 28px;
-  bottom: 24px;
+  left: 24px;
+  bottom: 20px;
   z-index: 24;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  transition: opacity .32s ease, visibility 0s;
+}
+body.has-tray .portal-switch-group {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition-delay: 0s, .32s;
+}
+.portal-switch {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
@@ -778,13 +790,7 @@ body[data-view] .hud-view-actions .index-pill-btn { width: auto; height: 32px; p
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
-  transition: color 260ms ease, transform 260ms ease, opacity .32s ease, visibility 0s;
-}
-body.has-tray .portal-switch {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition-delay: 0s, 0s, 0s, .32s;
+  transition: color 260ms ease, transform 260ms ease;
 }
 
 .portal-switch:hover,
@@ -836,9 +842,12 @@ body.has-tray .portal-switch {
 }
 
 @media (max-width: 1199px) {
-  .portal-switch {
-    left: 16px;
+  .portal-switch-group {
+    left: 14px;
     bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+    gap: 8px;
+  }
+  .portal-switch {
     gap: 4px;
     padding: 4px 6px;
   }
