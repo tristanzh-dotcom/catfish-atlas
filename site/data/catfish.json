@@ -644,7 +644,12 @@
         "Harttia",
         "Otocinclus",
         "Parotocinclus",
-        "Hypoptopoma"
+        "Hypoptopoma",
+        "Rineloricaria",
+        "Otothyropsis",
+        "Hisonotus",
+        "Oxyropsis",
+        "Sturisoma"
       ],
       "nameEn": "WHIPTAILS & DWARVES",
       "nameZh": "枝桠微宇宙",
@@ -1235,6 +1240,34 @@
       "nameEn": "PAROTOCINCLUS",
       "nameZh": "副耳孔鲶属",
       "subtitleZh": "浅滩细流 · 啃藻微食"
+    },
+    {
+      "id": "Harttia",
+      "nameZh": "哈氏甲鲶属"
+    },
+    {
+      "id": "Rineloricaria",
+      "nameZh": "纵口鲶属"
+    },
+    {
+      "id": "Otothyropsis",
+      "nameZh": "耳甲鲶属"
+    },
+    {
+      "id": "Hisonotus",
+      "nameZh": "异甲鲶属"
+    },
+    {
+      "id": "Oxyropsis",
+      "nameZh": "尖吻甲鲶属"
+    },
+    {
+      "id": "Otocinclus",
+      "nameZh": "耳孔鲶属"
+    },
+    {
+      "id": "Sturisoma",
+      "nameZh": "管吻鲶属"
     }
   ],
   "rivers": {
@@ -7957,8 +7990,8 @@
       "full": "assets/fish/full/l040.webp",
       "w": 480,
       "h": 150,
-      "tier": 1,
-      "groupId": "Harttia",
+      "tier": 3,
+      "groupId": "whiptails-dwarves",
       "driftEligible": true,
       "water": {
         "tempMin": 24,
@@ -8017,8 +8050,8 @@
       "full": "assets/fish/full/l042.webp",
       "w": 480,
       "h": 174,
-      "tier": 1,
-      "groupId": "Rineloricaria",
+      "tier": 3,
+      "groupId": "whiptails-dwarves",
       "driftEligible": true,
       "water": {
         "tempMin": 24,
@@ -8137,8 +8170,8 @@
       "full": "assets/fish/full/lg02.webp",
       "w": 480,
       "h": 159,
-      "tier": 1,
-      "groupId": "Otothyropsis",
+      "tier": 3,
+      "groupId": "whiptails-dwarves",
       "driftEligible": true,
       "water": {
         "tempMin": 22,
@@ -8197,8 +8230,8 @@
       "full": "assets/fish/full/lg03.webp",
       "w": 480,
       "h": 197,
-      "tier": 1,
-      "groupId": "Hisonotus",
+      "tier": 3,
+      "groupId": "whiptails-dwarves",
       "driftEligible": true,
       "water": {
         "tempMin": 23,
@@ -8257,8 +8290,8 @@
       "full": "assets/fish/full/lg05.webp",
       "w": 480,
       "h": 163,
-      "tier": 1,
-      "groupId": "Oxyropsis",
+      "tier": 3,
+      "groupId": "whiptails-dwarves",
       "driftEligible": true,
       "water": {
         "tempMin": 24,
@@ -8317,8 +8350,8 @@
       "full": "assets/fish/full/otocinclus-cocama.webp",
       "w": 480,
       "h": 202,
-      "tier": 1,
-      "groupId": "Otocinclus",
+      "tier": 3,
+      "groupId": "whiptails-dwarves",
       "driftEligible": true,
       "water": {
         "tempMin": 22,
@@ -8377,8 +8410,8 @@
       "full": "assets/fish/full/sturisoma-panamense.webp",
       "w": 480,
       "h": 141,
-      "tier": 1,
-      "groupId": "Sturisoma",
+      "tier": 3,
+      "groupId": "whiptails-dwarves",
       "driftEligible": true,
       "water": {
         "tempMin": 24,
