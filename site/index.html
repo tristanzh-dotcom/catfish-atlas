@@ -1,19 +1,18 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-ver="20261212-p3">
+<html lang="zh-CN" data-ver="20261214-v1">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#080f12" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="异形鱼图鉴" />
-  <link rel="manifest" href="atlas.webmanifest?v=trio" />
+  <meta name="apple-mobile-web-app-title" content="Fish Atlas" />
+  <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/atlas-icon-trio-180.png" />
   <title>LORICARIIDAE · 南美异形鱼流域图鉴 | Museum Digital Atlas</title>
-  <link rel="preconnect" href="https://tz-mykkai-site.oss-cn-hangzhou.aliyuncs.com" crossorigin />
-  <link rel="preload" as="font" type="font/woff2" href="https://tz-mykkai-site.oss-cn-hangzhou.aliyuncs.com/catfish-atlas/v2/assets/fonts/NotoSansSC-core.woff2" crossorigin />
-  <link rel="preload" as="fetch" href="data/catfish.json?v=20261212-p3" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="oss-v2/assets/fonts/NotoSansSC-core.woff2" crossorigin />
+  <link rel="preload" as="fetch" href="data/catfish.json?v=20261214-v1" crossorigin />
   <link rel="preload" as="fetch" href="data/basin-rivers.json?v=20261212-p3" crossorigin />
-  <link rel="stylesheet" href="assets/styles.19460d93.css?v=8769-starmap-88-r3-perf1" />
+  <link rel="stylesheet" href="assets/styles.19460d93.css?v=20261214-v1" />
   <link rel="stylesheet" href="assets/three-tier.css?v=20261214-v2" />
   <link rel="stylesheet" href="assets/phone-landscape.css?v=20261212-p3" />
   <link rel="modulepreload" href="assets/atlas-runtime.js?v=20261212-p3" />
@@ -211,5 +210,9 @@
   </div>
 
   <script type="module" src="assets/app.phase1.js?v=20261214-v2"></script>
+  <script>
+    try { localStorage.setItem('fish-atlas-last', '/catfish-atlas/'); } catch (_) {}
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function () {});
+  </script>
 </body>
 </html>
