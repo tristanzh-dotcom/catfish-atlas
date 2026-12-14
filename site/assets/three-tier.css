@@ -939,3 +939,70 @@ body::-webkit-scrollbar,
 @media (max-width: 700px) {
   .reader-search-bar { padding-inline: 12px; }
 }
+
+/* Macro specimen lightbox */
+.modal-showcase {
+  cursor: zoom-in;
+}
+.modal-zoom-btn {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 3;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: rgba(236, 234, 228, 0.45);
+  font-size: 14px;
+  cursor: pointer;
+  transition: color 200ms ease, background 200ms ease, transform 200ms ease;
+}
+.modal-showcase:hover .modal-zoom-btn,
+.modal-zoom-btn:is(:hover, :focus-visible) {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.08);
+}
+.macro-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(5, 7, 10, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms var(--ease-poised);
+}
+.macro-lightbox.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.macro-lightbox-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-width: 92vw;
+  max-height: 90dvh;
+}
+.macro-lightbox-img {
+  max-width: 88vw;
+  max-height: 76dvh;
+  object-fit: contain;
+  filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.85));
+}
+.macro-lightbox-caption {
+  font-size: 14px;
+  color: var(--text-primary);
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+.macro-lightbox-hint {
+  font-size: 12px;
+  color: var(--text-secondary);
+}

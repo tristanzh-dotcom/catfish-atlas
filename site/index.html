@@ -165,9 +165,10 @@
           <div class="modal-spread-scroll" id="modalDetailScroll" tabindex="0" aria-label="标本档案">
             <div class="modal-grid" id="modalGrid">
               <div class="modal-visual">
-                <div class="modal-showcase">
+                <div class="modal-showcase" id="modalShowcase">
                   <div class="modal-showcase-spotlight"></div>
                   <div class="modal-showcase-img" id="modalFishImg"></div>
+                  <button type="button" class="modal-zoom-btn" id="modalZoomBtn" aria-label="放大标本">⤢</button>
                 </div>
               </div>
               <div class="modal-archive">
@@ -197,6 +198,15 @@
       </div>
       <div id="readerBody" class="reader-body" aria-live="polite"></div>
     </dialog>
+
+    <div class="macro-lightbox" id="macroLightbox" role="dialog" aria-modal="true" aria-labelledby="macroLightboxCaption" aria-hidden="true" inert>
+      <button type="button" class="modal-close macro-close" id="macroCloseBtn" aria-label="关闭微距查看">✕</button>
+      <div class="macro-lightbox-inner">
+        <img class="macro-lightbox-img" id="macroLightboxImg" alt="" />
+        <div class="macro-lightbox-caption" id="macroLightboxCaption"></div>
+        <span class="macro-lightbox-hint">点击任意处或按 ESC 返回标本卡</span>
+      </div>
+    </div>
 
   </div>
 

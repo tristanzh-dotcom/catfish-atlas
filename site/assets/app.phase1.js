@@ -1279,8 +1279,45 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=20261
       (target instanceof SVGElement && getComputedStyle(target).outlineStyle !== 'none'))) target.blur();
   }
 
+  let macroZoomOpen = false;
+  function openMacroLightbox() {
+    const fish = state.speciesById.get(state.activeSpecimenId);
+    const lb = document.getElementById('macroLightbox');
+    const img = document.getElementById('macroLightboxImg');
+    const cap = document.getElementById('macroLightboxCaption');
+    const closeBtn = document.getElementById('macroCloseBtn');
+    if (!fish || !lb || !img || !cap) return;
+    macroZoomOpen = true;
+    const rawSrc = fish.full || fish.image || fish.thumb || '';
+    img.src = rawSrc.startsWith('assets/') ? `oss-v2/${rawSrc}` : rawSrc;
+    cap.textContent = `${fish.displayCode} · ${fish.nameZh} (${fish.scientificName})`;
+    lb.inert = false;
+    lb.classList.add('is-open');
+    lb.setAttribute('aria-hidden', 'false');
+    closeBtn?.focus({ preventScroll: true });
+  }
+
+  function closeMacroLightbox(restoreFocusFlag = true) {
+    if (!macroZoomOpen) return;
+    const lb = document.getElementById('macroLightbox');
+    macroZoomOpen = false;
+    if (lb) {
+      lb.inert = true;
+      lb.classList.remove('is-open');
+      lb.setAttribute('aria-hidden', 'true');
+    }
+    if (restoreFocusFlag) {
+      const btn = document.getElementById('modalZoomBtn');
+      if (btn) {
+        btn.focus({ preventScroll: true, focusVisible: false });
+        if (btn.matches(':focus-visible')) btn.blur();
+      }
+    }
+  }
+
   function closeSpecimen() {
     if (!state.activeSpecimenId) return;
+    closeMacroLightbox(false);
     cancelDetailArtPreload();
     cancelFishFlight();
     stopHoverSwim();
@@ -1539,9 +1576,15 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=20261
     elements.modalBackdrop.addEventListener('click', event => {
       if (event.target === elements.modalBackdrop) closeSpecimen();
     });
+    document.getElementById('modalShowcase')?.addEventListener('click', openMacroLightbox);
+    document.getElementById('macroCloseBtn')?.addEventListener('click', () => closeMacroLightbox(true));
+    document.getElementById('macroLightbox')?.addEventListener('click', (e) => {
+      if (e.target.id === 'macroLightbox' || e.target.classList.contains('macro-lightbox-inner')) closeMacroLightbox(true);
+    });
     window.addEventListener('keydown', event => {
       if (event.key !== 'Escape' || document.getElementById('bookReader').open) return;
-      if (state.activeSpecimenId) closeSpecimen();
+      if (macroZoomOpen) closeMacroLightbox(true);
+      else if (state.activeSpecimenId) closeSpecimen();
       else if (!elements.starMobileIndex.hidden) closeStarMenu(true);
       else if (state.activeView === 'map' && state.selectedGroup !== 'ALL') {
         const fromTray = elements.genusTray.contains(document.activeElement);
