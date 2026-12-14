@@ -1592,6 +1592,15 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=20261
       if (e.target.id === 'macroLightbox' || e.target.classList.contains('macro-lightbox-inner')) closeMacroLightbox(true);
     });
     window.addEventListener('keydown', event => {
+      if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey &&
+          !document.getElementById('bookReader')?.open && !state.activeSpecimenId && !macroZoomOpen &&
+          !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName) &&
+          !document.activeElement?.isContentEditable) {
+        event.preventDefault();
+        document.getElementById('openBooksBtn')?.click();
+        setTimeout(() => document.getElementById('readerSearchInput')?.focus(), 30);
+        return;
+      }
       if (event.key !== 'Escape' || document.getElementById('bookReader').open) return;
       if (macroZoomOpen) closeMacroLightbox(true);
       else if (state.activeSpecimenId) closeSpecimen();
