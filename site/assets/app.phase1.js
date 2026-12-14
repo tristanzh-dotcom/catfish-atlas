@@ -1299,7 +1299,7 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=20261
     if (!fish || !lb || !img || !cap) return;
     macroZoomOpen = true;
     const rawSrc = fish.full || fish.image || fish.thumb || '';
-    img.src = rawSrc.startsWith('assets/') ? `oss-v2/${rawSrc}` : rawSrc;
+    img.src = rawSrc;
     cap.textContent = `${fish.displayCode} · ${fish.nameZh} (${fish.scientificName})`;
     lb.inert = false;
     lb.classList.add('is-open');
