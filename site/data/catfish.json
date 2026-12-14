@@ -1558,8 +1558,8 @@
       "bookPage": 18,
       "thumb": "assets/fish/thumb/l014-20261208-e690b47f9b.webp",
       "full": "assets/fish/full/l014-20261208-e690b47f9b.webp",
-      "w": 445,
-      "h": 208,
+      "w": 480,
+      "h": 205,
       "tier": 1,
       "groupId": "Scobinancistrus",
       "driftEligible": true
@@ -1720,8 +1720,8 @@
       "bookPage": 22,
       "thumb": "assets/fish/thumb/l082-20261208-fb793423ac.webp",
       "full": "assets/fish/full/l082-20261208-fb793423ac.webp",
-      "w": 412,
-      "h": 191,
+      "w": 480,
+      "h": 211,
       "tier": 1,
       "groupId": "Scobinancistrus",
       "driftEligible": true
@@ -2929,8 +2929,8 @@
       },
       "thumb": "assets/fish/thumb/l200-20261208-04da1a4b8e.webp",
       "full": "assets/fish/full/l200-20261208-3d7abdc819.webp",
-      "w": 560,
-      "h": 241,
+      "w": 480,
+      "h": 236,
       "tier": 1,
       "groupId": "Hemiancistrus",
       "driftEligible": true,
@@ -3000,8 +3000,8 @@
       },
       "thumb": "assets/fish/thumb/l128-20261208-03367d072d.webp",
       "full": "assets/fish/full/l128-20261208-c42fce0ea2.webp",
-      "w": 560,
-      "h": 243,
+      "w": 480,
+      "h": 228,
       "tier": 1,
       "groupId": "Hemiancistrus",
       "driftEligible": true,
@@ -5134,6 +5134,74 @@
       "sourceImage": "assets/fish/import-20261208/l142.webp",
       "imageStatus": "processed",
       "imageConfidence": "高可信度"
+    },
+    {
+      "id": "l200a",
+      "code": "L200A",
+      "genus": "Baryancistrus",
+      "genusZh": "重钩鲶属",
+      "nameZh": "鲨帆金钻",
+      "scientificName": "Baryancistrus demantoides",
+      "aliases": [
+        "L200a",
+        "Green Phantom Pleco (High-fin)",
+        "高帆金钻"
+      ],
+      "image": "assets/fish/thumb/l200a.webp",
+      "featuredInMap": true,
+      "sources": [
+        {
+          "name": "Welsfans（L200a）",
+          "url": "https://www.suedamerikafans.de/en/wels-datenbank/welsart/?art=1141"
+        }
+      ],
+      "origin": {
+        "country": "委内瑞拉",
+        "countryEn": "Venezuela",
+        "riverIds": [
+          "orinoco",
+          "ventuari"
+        ],
+        "basinZh": "奥里诺科河上游",
+        "basinTag": "RIO ORINOCO · RIO VENTUARI",
+        "location": "Upper Rio Orinoco and Rio Ventuari, Venezuela"
+      },
+      "map": {
+        "cardPos": null,
+        "riverReach": 0.58
+      },
+      "thumb": "assets/fish/thumb/l200a.webp",
+      "full": "assets/fish/full/l200a.webp",
+      "w": 480,
+      "h": 226,
+      "tier": 1,
+      "groupId": "Baryancistrus",
+      "driftEligible": true,
+      "water": {
+        "tempMin": 25,
+        "tempMax": 29,
+        "phMin": 6.0,
+        "phMax": 7.4,
+        "gh": "2–12 °dGH",
+        "flow": "中高水流 · 高溶氧",
+        "flowLevel": 4
+      },
+      "environment": {
+        "substrate": "细沙与光滑河卵石",
+        "hardscape": "层叠石板与沉木缝隙"
+      },
+      "sizeCm": "15–20 cm",
+      "minTankCm": "100 cm+",
+      "diet": "杂食 · 蛋白 50% / 素食 50%",
+      "dietRatio": {
+        "carnivore": 50,
+        "herbivore": 50
+      },
+      "careNotes": [
+        "与 L200 外观相近，区别在于背鳍与脂鳍之间由膜相连，背鳍呈高耸鲨帆状。",
+        "喜栖息于清澈高溶氧急流岩礁区，需强过滤与规律换水。",
+        "杂食偏素，需搭配螺旋藻片、蔬菜及适量高蛋白沉底粮。"
+      ]
     },
     {
       "id": "l001",
