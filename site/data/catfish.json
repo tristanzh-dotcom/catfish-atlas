@@ -2664,8 +2664,8 @@
       },
       "thumb": "assets/fish/thumb/l097-20261208-71d67446b1.webp",
       "full": "assets/fish/full/l097-20261208-71d67446b1.webp",
-      "w": 513,
-      "h": 231,
+      "w": 480,
+      "h": 218,
       "tier": 1,
       "groupId": "Pseudacanthicus",
       "driftEligible": true,
@@ -2730,8 +2730,8 @@
       },
       "thumb": "assets/fish/thumb/l114-20261208-d810ca79ca.webp",
       "full": "assets/fish/full/l114-20261208-d810ca79ca.webp",
-      "w": 377,
-      "h": 176,
+      "w": 480,
+      "h": 214,
       "tier": 1,
       "groupId": "Pseudacanthicus",
       "driftEligible": true,
@@ -3071,8 +3071,8 @@
       },
       "thumb": "assets/fish/thumb/l106-20261208-dbcc006e32.webp",
       "full": "assets/fish/full/l106-20261208-d4397812fe.webp",
-      "w": 560,
-      "h": 170,
+      "w": 480,
+      "h": 215,
       "tier": 1,
       "groupId": "Hemiancistrus",
       "driftEligible": true,
@@ -3221,8 +3221,8 @@
       },
       "thumb": "assets/fish/thumb/l397-20261208-61d9682428.webp",
       "full": "assets/fish/full/l397-20261208-26c5d4dae4.webp",
-      "w": 560,
-      "h": 282,
+      "w": 480,
+      "h": 198,
       "tier": 1,
       "groupId": "Panaqolus",
       "driftEligible": true,
@@ -5966,8 +5966,8 @@
       "image": "assets/fish/thumb/l353-20261208-5668f49377.webp",
       "thumb": "assets/fish/thumb/l353-20261208-a2651572d1.webp",
       "full": "assets/fish/full/l353-20261208-7d56d49f04.webp",
-      "w": 560,
-      "h": 249,
+      "w": 480,
+      "h": 233,
       "sourceImage": "assets/fish/import-20261206/source-oligancistrus.webp",
       "water": {
         "tempMin": 25,
@@ -6147,8 +6147,8 @@
       "image": "assets/fish/thumb/l276-20261208-b2.webp",
       "thumb": "assets/fish/thumb/l276-20261208-b2-741335911e.webp",
       "full": "assets/fish/full/l276-20261208-b2-0986dae6bc.webp",
-      "w": 560,
-      "h": 210,
+      "w": 480,
+      "h": 207,
       "sourceImage": "assets/fish/import-20261206/source-chaetostoma.webp",
       "water": {
         "tempMin": 19,
@@ -6697,8 +6697,8 @@
       "image": "assets/fish/thumb/l300-20261208-ea4a2b70ba.webp",
       "thumb": "assets/fish/thumb/l300-20261208-1821ab3ea4.webp",
       "full": "assets/fish/full/l300-20261208-5bbbefd674.webp",
-      "w": 560,
-      "h": 251,
+      "w": 480,
+      "h": 207,
       "aliases": [
         "紫斑达摩"
       ],
@@ -6943,8 +6943,8 @@
       "image": "assets/fish/thumb/lda25-20261208-28342ec826.webp",
       "thumb": "assets/fish/thumb/lda25-20261208-97f4fb60fe.webp",
       "full": "assets/fish/full/lda25-20261208-86c1a9d083.webp",
-      "w": 560,
-      "h": 160,
+      "w": 480,
+      "h": 172,
       "imageStatus": "processed",
       "imageConfidence": "高可信度",
       "imageSource": "用户上传，2026-12-06",
@@ -7131,8 +7131,8 @@
       "image": "assets/fish/thumb/l039-20261208-34cfae199a.webp",
       "thumb": "assets/fish/thumb/l039-20261208-47a0c3abb1.webp",
       "full": "assets/fish/full/l039-20261208-34cfae199a.webp",
-      "w": 560,
-      "h": 205,
+      "w": 480,
+      "h": 202,
       "imageStatus": "processed",
       "imageConfidence": "高可信度",
       "imageSource": "用户上传，2026-12-06",
@@ -7611,8 +7611,8 @@
       "image": "assets/fish/thumb/l141-20261208-b2.webp",
       "thumb": "assets/fish/thumb/l141-20261208-b2-41bed64a6c.webp",
       "full": "assets/fish/full/l141-20261208-b2-3db6a25c45.webp",
-      "w": 560,
-      "h": 280,
+      "w": 480,
+      "h": 227,
       "imageStatus": "processed",
       "imageConfidence": "高可信度",
       "imageSource": "用户上传，2026-12-06",
@@ -7782,8 +7782,8 @@
       "image": "assets/fish/thumb/l036-20261208-03947480b7.webp",
       "thumb": "assets/fish/thumb/l036-20261208-09b5e11eb6.webp",
       "full": "assets/fish/full/l036-20261208-a5920eebda.webp",
-      "w": 560,
-      "h": 261,
+      "w": 480,
+      "h": 227,
       "sourceImage": "assets/fish/import-20261208/l036.webp",
       "imageStatus": "processed",
       "imageConfidence": "高可信度",
@@ -7842,8 +7842,8 @@
       "thumb": "assets/fish/thumb/l152-20261208-680d10507a.webp",
       "image": "assets/fish/thumb/l152-20261208-8b6acb3993.webp",
       "full": "assets/fish/full/l152-20261208-871ff254c3.webp",
-      "w": 560,
-      "h": 275,
+      "w": 480,
+      "h": 238,
       "water": {
         "tempMin": 24,
         "tempMax": 28,
@@ -7923,6 +7923,486 @@
         "申古河经典小型老虎异型，成年仅 10–13 cm，非常适合 80–90 cm 家庭造景缸。",
         "胆小喜静，缸内布置充足沉木与陶罐后可明显减少应激并展现对比鲜明的虎斑。",
         "杂食均衡，建议交替投喂螺旋藻片、沉底杂食颗粒与少量冷冻丰年虾。"
+      ]
+    },
+    {
+      "id": "l040",
+      "code": "L040",
+      "genus": "Harttia",
+      "genusZh": "哈氏甲鲶属",
+      "nameZh": "苏里南管吻鲶",
+      "scientificName": "Harttia surinamensis",
+      "aliases": [
+        "L040",
+        "Suriname Whiptail"
+      ],
+      "image": "assets/fish/thumb/l040.webp",
+      "featuredInMap": true,
+      "sources": [],
+      "origin": {
+        "country": "苏里南",
+        "countryEn": "Suriname",
+        "riverIds": [
+          "suriname"
+        ],
+        "basinZh": "苏里南河",
+        "basinTag": "SURINAME RIVER",
+        "location": "Suriname River, Suriname"
+      },
+      "map": {
+        "cardPos": null,
+        "riverReach": 0.55
+      },
+      "thumb": "assets/fish/thumb/l040.webp",
+      "full": "assets/fish/full/l040.webp",
+      "w": 480,
+      "h": 150,
+      "tier": 1,
+      "groupId": "Harttia",
+      "driftEligible": true,
+      "water": {
+        "tempMin": 24,
+        "tempMax": 28,
+        "phMin": 6.2,
+        "phMax": 7.4,
+        "gh": "2–12 °dGH",
+        "flow": "强水流 · 高溶氧",
+        "flowLevel": 4
+      },
+      "environment": {
+        "substrate": "细沙与光滑河卵石",
+        "hardscape": "沉木与岩石缝隙"
+      },
+      "sizeCm": "18–20 cm",
+      "minTankCm": "100 cm+",
+      "diet": "植食偏重 · 蛋白 30% / 素食 70%",
+      "dietRatio": {
+        "carnivore": 30,
+        "herbivore": 70
+      },
+      "careNotes": [
+        "喜栖息于清澈急流岩石区，对高溶氧与洁净水质要求高。",
+        "以刮食岩石表面藻类与生物膜为主，可辅以沉底螺旋藻片。"
+      ]
+    },
+    {
+      "id": "l042",
+      "code": "L042",
+      "genus": "Rineloricaria",
+      "genusZh": "纵口鲶属",
+      "nameZh": "宽尾鞭尾鲶",
+      "scientificName": "Rineloricaria cf. platyura",
+      "aliases": [
+        "L042",
+        "Whiptail Catfish"
+      ],
+      "image": "assets/fish/thumb/l042.webp",
+      "featuredInMap": true,
+      "sources": [],
+      "origin": {
+        "country": "圭亚那、委内瑞拉",
+        "countryEn": "Guyana, Venezuela",
+        "riverIds": [
+          "essequibo"
+        ],
+        "basinZh": "埃塞奎博河",
+        "basinTag": "ESSEQUIBO BASIN",
+        "location": "Rupununi & Essequibo basins, Guyana"
+      },
+      "map": {
+        "cardPos": null,
+        "riverReach": 0.55
+      },
+      "thumb": "assets/fish/thumb/l042.webp",
+      "full": "assets/fish/full/l042.webp",
+      "w": 480,
+      "h": 174,
+      "tier": 1,
+      "groupId": "Rineloricaria",
+      "driftEligible": true,
+      "water": {
+        "tempMin": 24,
+        "tempMax": 28,
+        "phMin": 6.0,
+        "phMax": 7.2,
+        "gh": "2–12 °dGH",
+        "flow": "中等水流 · 充分换气",
+        "flowLevel": 3
+      },
+      "environment": {
+        "substrate": "细沙与光滑河卵石",
+        "hardscape": "沉木与岩石缝隙"
+      },
+      "sizeCm": "12–15 cm",
+      "minTankCm": "80 cm+",
+      "diet": "杂食偏素 · 蛋白 40% / 素食 60%",
+      "dietRatio": {
+        "carnivore": 40,
+        "herbivore": 60
+      },
+      "careNotes": [
+        "底栖性情温和，适合细沙底质与沉木造景。",
+        "杂食偏素，沉底素食片搭配少量红虫或丰年虾即可。"
+      ]
+    },
+    {
+      "id": "lda105",
+      "code": "LDA105",
+      "genus": "Pseudacanthicus",
+      "genusZh": "拟钩鲶属",
+      "nameZh": "飓风坦克",
+      "scientificName": "Pseudacanthicus sp.",
+      "aliases": [
+        "LDA105",
+        "Typhoon Cactus Pleco"
+      ],
+      "image": "assets/fish/thumb/lda105.webp",
+      "featuredInMap": true,
+      "sources": [],
+      "origin": {
+        "country": "巴西",
+        "countryEn": "Brazil",
+        "riverIds": [
+          "xingu"
+        ],
+        "basinZh": "申古河",
+        "basinTag": "RIO XINGU",
+        "location": "Rio Xingu, Pará, Brazil"
+      },
+      "map": {
+        "cardPos": null,
+        "riverReach": 0.55
+      },
+      "thumb": "assets/fish/thumb/lda105.webp",
+      "full": "assets/fish/full/lda105.webp",
+      "w": 480,
+      "h": 188,
+      "tier": 1,
+      "groupId": "Pseudacanthicus",
+      "driftEligible": true,
+      "water": {
+        "tempMin": 26,
+        "tempMax": 30,
+        "phMin": 6.0,
+        "phMax": 7.5,
+        "gh": "2–12 °dGH",
+        "flow": "中高水流 · 强过滤",
+        "flowLevel": 4
+      },
+      "environment": {
+        "substrate": "细沙与光滑河卵石",
+        "hardscape": "沉木与岩石缝隙"
+      },
+      "sizeCm": "35–45 cm",
+      "minTankCm": "150 cm+",
+      "diet": "肉食/杂食偏荤 · 蛋白 75% / 素食 25%",
+      "dietRatio": {
+        "carnivore": 75,
+        "herbivore": 25
+      },
+      "careNotes": [
+        "大型坦克类异型，领域性强，需宽敞水体与稳固石洞。",
+        "偏肉食性，喜食虾肉、贝肉及高蛋白沉底饲料。"
+      ]
+    },
+    {
+      "id": "lg02",
+      "code": "LG02",
+      "genus": "Otothyropsis",
+      "genusZh": "耳甲鲶属",
+      "nameZh": "皮里贝布伊小精灵",
+      "scientificName": "Otothyropsis piribebuy",
+      "aliases": [
+        "LG02",
+        "LG2"
+      ],
+      "image": "assets/fish/thumb/lg02.webp",
+      "featuredInMap": true,
+      "sources": [],
+      "origin": {
+        "country": "巴拉圭",
+        "countryEn": "Paraguay",
+        "riverIds": [
+          "paraguay"
+        ],
+        "basinZh": "巴拉圭河流域",
+        "basinTag": "RIO PARAGUAY",
+        "location": "Piribebuy basin, Paraguay"
+      },
+      "map": {
+        "cardPos": null,
+        "riverReach": 0.55
+      },
+      "thumb": "assets/fish/thumb/lg02.webp",
+      "full": "assets/fish/full/lg02.webp",
+      "w": 480,
+      "h": 159,
+      "tier": 1,
+      "groupId": "Otothyropsis",
+      "driftEligible": true,
+      "water": {
+        "tempMin": 22,
+        "tempMax": 26,
+        "phMin": 6.2,
+        "phMax": 7.4,
+        "gh": "2–12 °dGH",
+        "flow": "中等水流 · 清澈水质",
+        "flowLevel": 3
+      },
+      "environment": {
+        "substrate": "细沙与光滑河卵石",
+        "hardscape": "沉木与岩石缝隙"
+      },
+      "sizeCm": "3.5–4.5 cm",
+      "minTankCm": "45 cm+",
+      "diet": "植食 · 蛋白 15% / 素食 85%",
+      "dietRatio": {
+        "carnivore": 15,
+        "herbivore": 85
+      },
+      "careNotes": [
+        "小型温和群居工具鱼，适合草缸与小型鱼混养。",
+        "主要刮食缸壁与水草表面的硅藻、绿藻及生物膜。"
+      ]
+    },
+    {
+      "id": "lg03",
+      "code": "LG03",
+      "genus": "Hisonotus",
+      "genusZh": "异甲鲶属",
+      "nameZh": "黑背小精灵",
+      "scientificName": "Hisonotus acuen",
+      "aliases": [
+        "LG03",
+        "LG3"
+      ],
+      "image": "assets/fish/thumb/lg03.webp",
+      "featuredInMap": true,
+      "sources": [],
+      "origin": {
+        "country": "巴西",
+        "countryEn": "Brazil",
+        "riverIds": [
+          "tocantins"
+        ],
+        "basinZh": "托坎廷斯河上游",
+        "basinTag": "RIO TOCANTINS",
+        "location": "Upper Rio Tocantins, Brazil"
+      },
+      "map": {
+        "cardPos": null,
+        "riverReach": 0.55
+      },
+      "thumb": "assets/fish/thumb/lg03.webp",
+      "full": "assets/fish/full/lg03.webp",
+      "w": 480,
+      "h": 197,
+      "tier": 1,
+      "groupId": "Hisonotus",
+      "driftEligible": true,
+      "water": {
+        "tempMin": 23,
+        "tempMax": 27,
+        "phMin": 6.0,
+        "phMax": 7.2,
+        "gh": "2–12 °dGH",
+        "flow": "中高水流 · 高溶氧",
+        "flowLevel": 3
+      },
+      "environment": {
+        "substrate": "细沙与光滑河卵石",
+        "hardscape": "沉木与岩石缝隙"
+      },
+      "sizeCm": "3.5–4.5 cm",
+      "minTankCm": "45 cm+",
+      "diet": "植食 · 蛋白 15% / 素食 85%",
+      "dietRatio": {
+        "carnivore": 15,
+        "herbivore": 85
+      },
+      "careNotes": [
+        "喜栖息于清澈溪流边缘水草与沉木区，性情温和。",
+        "需稳定溶氧与成熟缸壁藻类，可补喂煮熟菠菜与藻片。"
+      ]
+    },
+    {
+      "id": "lg05",
+      "code": "LG05",
+      "genus": "Oxyropsis",
+      "genusZh": "尖吻甲鲶属",
+      "nameZh": "尖吻小精灵",
+      "scientificName": "Oxyropsis sp. \"Potaro River\"",
+      "aliases": [
+        "LG05",
+        "LG5"
+      ],
+      "image": "assets/fish/thumb/lg05.webp",
+      "featuredInMap": true,
+      "sources": [],
+      "origin": {
+        "country": "圭亚那",
+        "countryEn": "Guyana",
+        "riverIds": [
+          "essequibo"
+        ],
+        "basinZh": "波塔罗河",
+        "basinTag": "POTARO RIVER",
+        "location": "Potaro River, Guyana"
+      },
+      "map": {
+        "cardPos": null,
+        "riverReach": 0.55
+      },
+      "thumb": "assets/fish/thumb/lg05.webp",
+      "full": "assets/fish/full/lg05.webp",
+      "w": 480,
+      "h": 163,
+      "tier": 1,
+      "groupId": "Oxyropsis",
+      "driftEligible": true,
+      "water": {
+        "tempMin": 24,
+        "tempMax": 27,
+        "phMin": 6.0,
+        "phMax": 7.0,
+        "gh": "2–12 °dGH",
+        "flow": "中等水流 · 软水",
+        "flowLevel": 3
+      },
+      "environment": {
+        "substrate": "细沙与光滑河卵石",
+        "hardscape": "沉木与岩石缝隙"
+      },
+      "sizeCm": "4–5 cm",
+      "minTankCm": "50 cm+",
+      "diet": "植食 · 蛋白 20% / 素食 80%",
+      "dietRatio": {
+        "carnivore": 20,
+        "herbivore": 80
+      },
+      "careNotes": [
+        "体态修长流线，常静止吸附于细叶水草或沉木上。",
+        "对水质洁净度敏感，适合温和小型南美鱼混养。"
+      ]
+    },
+    {
+      "id": "otocinclus-cocama",
+      "code": "",
+      "genus": "Otocinclus",
+      "genusZh": "耳孔鲶属",
+      "nameZh": "斑马小精灵",
+      "scientificName": "Otocinclus cocama",
+      "aliases": [
+        "Zebra Oto",
+        "虎纹小精灵"
+      ],
+      "image": "assets/fish/thumb/otocinclus-cocama.webp",
+      "featuredInMap": true,
+      "sources": [],
+      "origin": {
+        "country": "秘鲁",
+        "countryEn": "Peru",
+        "riverIds": [
+          "ucayali"
+        ],
+        "basinZh": "乌卡亚利河",
+        "basinTag": "RIO UCAYALI",
+        "location": "Rio Ucayali basin, Peru"
+      },
+      "map": {
+        "cardPos": null,
+        "riverReach": 0.55
+      },
+      "thumb": "assets/fish/thumb/otocinclus-cocama.webp",
+      "full": "assets/fish/full/otocinclus-cocama.webp",
+      "w": 480,
+      "h": 202,
+      "tier": 1,
+      "groupId": "Otocinclus",
+      "driftEligible": true,
+      "water": {
+        "tempMin": 22,
+        "tempMax": 26,
+        "phMin": 6.0,
+        "phMax": 7.2,
+        "gh": "2–12 °dGH",
+        "flow": "中等水流 · 高溶氧",
+        "flowLevel": 3
+      },
+      "environment": {
+        "substrate": "细沙与光滑河卵石",
+        "hardscape": "沉木与岩石缝隙"
+      },
+      "sizeCm": "4–4.5 cm",
+      "minTankCm": "45 cm+",
+      "diet": "植食 · 蛋白 15% / 素食 85%",
+      "dietRatio": {
+        "carnivore": 15,
+        "herbivore": 85
+      },
+      "careNotes": [
+        "极具观赏性的黑白斑马纹小精灵，群居性明显。",
+        "对新缸与水质波动较敏感，入缸前需充分过水并保证充足藻类食物。"
+      ]
+    },
+    {
+      "id": "sturisoma-panamense",
+      "code": "",
+      "genus": "Sturisoma",
+      "genusZh": "管吻鲶属",
+      "nameZh": "皇冠直升机",
+      "scientificName": "Sturisoma panamense",
+      "aliases": [
+        "Royal Whiptail",
+        "巴拿马管吻鲶"
+      ],
+      "image": "assets/fish/thumb/sturisoma-panamense.webp",
+      "featuredInMap": true,
+      "sources": [],
+      "origin": {
+        "country": "巴拿马、哥伦比亚",
+        "countryEn": "Panama, Colombia",
+        "riverIds": [
+          "magdalena"
+        ],
+        "basinZh": "马格达莱纳河",
+        "basinTag": "RIO MAGDALENA",
+        "location": "Chagres & Magdalena basins, Panama & Colombia"
+      },
+      "map": {
+        "cardPos": null,
+        "riverReach": 0.55
+      },
+      "thumb": "assets/fish/thumb/sturisoma-panamense.webp",
+      "full": "assets/fish/full/sturisoma-panamense.webp",
+      "w": 480,
+      "h": 141,
+      "tier": 1,
+      "groupId": "Sturisoma",
+      "driftEligible": true,
+      "water": {
+        "tempMin": 24,
+        "tempMax": 28,
+        "phMin": 6.5,
+        "phMax": 7.5,
+        "gh": "2–12 °dGH",
+        "flow": "中高水流 · 高溶氧",
+        "flowLevel": 4
+      },
+      "environment": {
+        "substrate": "细沙与光滑河卵石",
+        "hardscape": "沉木与岩石缝隙"
+      },
+      "sizeCm": "20–25 cm",
+      "minTankCm": "120 cm+",
+      "diet": "杂食偏素 · 蛋白 35% / 素食 65%",
+      "dietRatio": {
+        "carnivore": 35,
+        "herbivore": 65
+      },
+      "careNotes": [
+        "背鳍高耸如帆、尾鳍带长丝，需宽敞开阔的游动与栖息空间。",
+        "性情温和，喜吸附于沉木与平滑石面，可喂食藻片及蔬菜。"
       ]
     }
   ]
