@@ -1236,7 +1236,8 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=20261
         elements.modalArchive.animate([{ opacity: .65 }, { opacity: 1 }], { duration: 380, easing: 'ease-out' });
       }
       if (focusWithinPeers) {
-        elements.modalCloseBtn.focus({ preventScroll: true });
+        elements.modalCloseBtn.focus({ preventScroll: true, focusVisible: false });
+      if (elements.modalCloseBtn.matches(':focus-visible')) elements.modalCloseBtn.blur();
       }
     } else {
       state.originFocus = document.activeElement;
@@ -1261,7 +1262,8 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=20261
           },
         });
       }
-      elements.modalCloseBtn.focus({ preventScroll: true });
+      elements.modalCloseBtn.focus({ preventScroll: true, focusVisible: false });
+      if (elements.modalCloseBtn.matches(':focus-visible')) elements.modalCloseBtn.blur();
       updateModalOverflow();
     }
     if (location.hash !== `#species=${encodeURIComponent(id)}`) {
