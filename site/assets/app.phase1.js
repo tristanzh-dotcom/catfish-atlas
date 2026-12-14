@@ -30,6 +30,7 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=20261
       trayHoveredId: null,
       trayPage: 0,
       trayPageSize: 0,
+      trayMaxPageSize: 0,
       archHoveredId: null,
       activeIndexGroup: null, // Explicit selection from the group picker.
       indexPreviewGroup: null,
@@ -911,6 +912,11 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=20261
       });
     }), renderTrayPage(s, 0);
   }
+  function balancedPageSize(total, maxPerPage) {
+    if (!total || total <= maxPerPage) return maxPerPage;
+    return Math.ceil(total / Math.ceil(total / maxPerPage));
+  }
+
   function openTray(groupId, preferredFish) {
     const group = state.groupsById.get(groupId);
     if (!group) return;
@@ -918,7 +924,9 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=20261
     clearTimeout(traySwapTimer);
     clearTimeout(trayHoverTimer);
     const revision = ++trayRevision;
-    const pageSize = trayPageSize();
+    const maxPerPage = trayPageSize();
+    state.trayMaxPageSize = maxPerPage;
+    const pageSize = balancedPageSize(fish.length, maxPerPage);
     function render() {
       if (fish.length) renderTray(group, fish, pageSize, preferredFish);
       else {
@@ -1562,7 +1570,7 @@ import { selectDrift, spaceMapPins, layoutMapExhibits } from './drift.js?v=20261
       } else {
         syncDriftViewport();
         scheduleMapLayout();
-        if (!elements.genusTray.inert && state.trayPageSize !== trayPageSize()) {
+        if (!elements.genusTray.inert && state.trayMaxPageSize !== trayPageSize()) {
           const firstId = elements.genusTrayContent.querySelector('[data-tray-id]')?.dataset.trayId;
           openTray(state.selectedGroup, firstId);
         }
